@@ -20,3 +20,11 @@ ADV/Amazon Ad/build/sheet_test.jpg
 ADV/Amazon Ad/build/*.bak
 ADV/Amazon Ad/build/nohup.out
 ADV/Amazon Ad/final/*_4K.mp4
+ADV/Spotify Ad/build/seg/
+ADV/Spotify Ad/build/sheet1/
+ADV/Spotify Ad/build/sheet2/
+ADV/Spotify Ad/build/*.jpg
+ADV/Spotify Ad/build/*.wav
+ADV/Spotify Ad/build/*.log
+ADV/Spotify Ad/build/scene.html
+ADV/Spotify Ad/build/audio.json
