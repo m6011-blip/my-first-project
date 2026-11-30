@@ -1,6 +1,8 @@
 import numpy as np, subprocess, sys, wave
 from scipy import signal
-SR=48000; DUR=25.0; N=int(SR*DUR)
+SR=48000; DUR=19.0; N=int(SR*DUR)
+K=1.5
+def WMAP(t): return t/K if t<21 else (14.0+(t-21)/K if t<23.25 else 15.5+(t-23.25))
 rng=np.random.default_rng(7)
 def t_(n): return np.arange(n)/SR
 def mtof(m): return 440*2**((m-69)/12)
@@ -42,6 +44,8 @@ def sweep(t0,t1,vel=1.0):
 
 import glob,json
 FPS=30
+_add=add
+def add(buf,x,t0,pan=0.0,gain=1.0): _add(buf,x,WMAP(t0),pan,gain)
 mus=np.zeros((2,N)); padb=np.zeros((2,N)); bassb=np.zeros((2,N)); kick_trig=np.zeros(N)
 CH=[[45,48,52,57],[41,45,48,53],[48,52,55,60],[43,47,50,55]]; RT=[33,29,36,31]
 LEAD=[[76,79,81,79],[77,81,84,81],[76,79,84,79],[74,79,83,79]]
@@ -59,10 +63,10 @@ def stab(t,notes,dur=0.5,gain=0.16,cut=3500):
 put(mus,kick(1.0,1.6),0.0,0.7); n=int(SR*2.0); tt=np.arange(n)/SR; put(mus,np.sin(2*np.pi*(38+40*np.exp(-tt*3))*tt)*np.exp(-tt*1.6),0.0,0.55)
 put(mus,lp(rng.standard_normal(n),6000)*np.exp(-tt*3)*0.5,0.0,0.18)
 stab(0.0,[57,60,64,69],0.9,0.18); stab(0.5,[64,69],0.3,0.12); stab(0.75,[67,72],0.3,0.12)
-add(mus,sweep(0.0,1.0),0.0,gain=0.06)
+add(mus,sweep(0.0,1.0/K),0.0,gain=0.06)
 # ---- kicks (sidechain trigger) ----
 def kk(t,v=0.85):
-    put(mus,kick(v),t,0.58); kick_trig[int(t*SR)]=1
+    put(mus,kick(v),t,0.58); kick_trig[int(WMAP(t)*SR)]=1
 for t in np.arange(1.0,20.5,0.5): kk(t)
 for t in np.arange(21.0,24.6,0.5): kk(t,0.9)
 kk(21.0,1.0)
@@ -108,7 +112,7 @@ for sb in (3,6,9,12,15):
     for tt_,g in ((sb-0.375,0.16),(sb-0.25,0.2),(sb-0.125,0.26)): snare(tt_,g)
     put(mus,lp(rng.standard_normal(int(SR*1.4)),9000)*np.exp(-np.arange(int(SR*1.4))/SR*3)*0.5,sb,0.16)
 # build 18-20.95: snare roll accelerating + riser
-add(mus,sweep(18.0,20.9),18.0,gain=0.12)
+add(mus,sweep(0.0,2.9/K),18.0,gain=0.12)
 t=19.0
 while t<20.9:
     snare(t,0.12+0.14*(t-19)/1.9); t+=0.25 if t<19.75 else (0.125 if t<20.4 else 0.0625)
@@ -117,7 +121,7 @@ put(mus,kick(1.0,1.8),21.0,0.7); n=int(SR*2.5); tt=np.arange(n)/SR; put(mus,np.s
 stab(21.0,[57,60,64,69],1.2,0.20)
 for k,m in enumerate([57,64,69,72,76]): put(mus,bell(m,5.0,0.9),21.0+k*0.02,0.10,pan=(k-2)*0.3)
 # ---- gating: nothing sounds in the 20.5-21.0 "held breath" except the riser/snare roll ----
-gate=np.ones(N); gate[int(20.55*SR):int(20.98*SR)]=0.0
+gate=np.ones(N); gate[int(WMAP(20.55)*SR):int(WMAP(20.98)*SR)]=0.0
 # sidechain pump on pads/bass
 sc=np.ones(N); ks=np.where(kick_trig>0)[0]
 for k in ks:
@@ -144,9 +148,9 @@ def S(key,t,mode='peak',gain=0.5,pan=0.0,hpf=None,lpf=None,trim=None,rate=1.0):
     if trim: x=x[:int(trim*SR)]; fo=int(min(0.12,trim/4)*SR); x[-fo:]*=np.linspace(1,0,fo)
     if hpf: x=hp(x,hpf,2)
     if lpf: x=lp(x,lpf,2)
-    x=x/np.abs(x).max(); off={'peak':peakpos(x),'onset':onset(x),'end':len(x)/SR}[mode]; t0=t-off
+    x=x/np.abs(x).max(); off={'peak':peakpos(x),'onset':onset(x),'end':len(x)/SR}[mode]; t0=WMAP(t)-off
     if t0<0: x=x[int(-t0*SR):]; t0=0
-    add(sfx,x,t0,pan=pan,gain=gain)
+    _add(sfx,x,t0,pan=pan,gain=gain)
 W_=[('s1',[.5,.75,1.0,1.25]),('s2',[3.25,3.75,4.0]),('s3',[6.25,6.5,6.75,7.0]),('s4',[9.25,9.5,9.75]),('s5',[12.25,12.5,12.75,13.0]),('s6',[15.25,15.75,16.0]),('s7',[18.25,18.75,19.25,19.5]),('s8',[21.0,21.25])]
 for k,(sn,ts) in enumerate(W_):
     for j,t in enumerate(ts):
@@ -210,9 +214,9 @@ for i in range(9):
             while j1<L and not q[j1]: j1+=1
             out_.append(x[i1:j1]); i1=j1
     x=np.concatenate(out_)
-    t0=VOT[i] if VOT[i] is not None else prev_end+0.2
+    t0=WMAP(VOT[i]) if VOT[i] is not None else prev_end+0.2
     dur=len(x)/SR
-    limit=(VOT[i+1]-0.12 if (i<8 and VOT[i+1]) else (23.6 if i==7 else 24.85))-t0
+    limit=(WMAP(VOT[i+1])-0.12 if (i<7) else (16.9 if i==7 else 18.85))-t0
     if dur>limit: rate=min(1.25,dur/limit); x=np.interp(np.arange(0,len(x)-1,rate),np.arange(len(x)),x); dur=len(x)/SR
     fi=int(0.01*SR); x[:fi]*=np.linspace(0,1,fi); x[-fi:]*=np.linspace(1,0,fi)
     i0=int(t0*SR); vo[i0:i0+len(x)]+=x[:N-i0]; wins.append((t0,t0+dur)); prev_end=t0+dur
