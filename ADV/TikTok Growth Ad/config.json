@@ -1,0 +1,15 @@
+{
+  "username": "@mohamad_5422",
+  "initial": "M",
+  "accent": "#1ED760",
+  "scenes": {
+    "s1": {"line1": "YOUR MUSIC.", "line2": "YOUR WORLD.", "sub": "There's a soundtrack for every moment."},
+    "s2": {"line1": "DISCOVER", "line2": "SOMETHING NEW.", "sub": "Find your next favorite song."},
+    "s3": {"line1": "MADE FOR", "line2": "YOUR VIBE.", "sub": "Music that matches your mood."},
+    "s4": {"line1": "YOUR MUSIC.", "line2": "EVERYWHERE.", "sub": "Take your favorite sounds wherever you go."},
+    "s5": {"line1": "MORE THAN", "line2": "JUST MUSIC.", "sub": "Discover stories, podcasts, and inspiration."},
+    "s6": {"line1": "FEEL", "line2": "EVERY BEAT.", "sub": "Every mood deserves its own soundtrack."},
+    "s7": {"line1": "LOVE", "line2": "DISCOVERING", "line3": "NEW MUSIC?", "sub": "There's more waiting for you."},
+    "s8": {"line1": "LOVE MUSIC?", "line2": "THEN YOU'RE IN THE RIGHT PLACE.", "cta": "FOLLOW ME ON TIKTOK", "sub": "Follow for more music, discoveries, and daily inspiration."}
+  }
+}
