@@ -115,7 +115,67 @@ VOs=np.stack([VO,VO])*1.0
 # verify
 for a_,b_ in words:
     s=slice(int(a_*SR),int(b_*SR)); print('%.2f-%.2f  VO %.1f dB  music %.1f dB  ratio %.1f'%(a_,b_,rms_db(VO[s]),rms_db(mus_d[:,s]),rms_db(VO[s])-rms_db(mus_d[:,s])))
+
+# ---- SFX (Mixkit, assets_in/sfx) ----
+import glob,os
+def load_sfx(key):
+    f=glob.glob('../assets_in/sfx/%s_*.mp3'%key)[0]
+    raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
+    return np.frombuffer(raw,dtype=np.float32).astype(np.float64)
+def onset(x,thr=0.08):
+    m=np.abs(x).max(); idx=np.where(np.abs(x)>thr*m)[0]; return idx[0]/SR if len(idx) else 0.0
+def peakpos(x):
+    e=np.convolve(np.abs(x),np.ones(int(0.03*SR))/int(0.03*SR),'same'); return int(np.argmax(e))/SR
+sfx=np.zeros((2,N))
+def place(key,t,mode='peak',gain=0.5,pan=0.0,hpf=None,lpf=None,duck=True,trim=None,fade_in=0.0):
+    x=load_sfx(key).copy()
+    if trim: x=x[:int(trim*SR)]; fo=int(min(0.12,trim/4)*SR); x[-fo:]*=np.linspace(1,0,fo)
+    if hpf: x=hp(x,hpf,2)
+    if lpf: x=lp(x,lpf,2)
+    x=x/np.abs(x).max()
+    if fade_in: k=int(fade_in*SR); x[:k]*=np.linspace(0,1,k)**2
+    off={'peak':peakpos(x),'onset':onset(x),'end':len(x)/SR}[mode]
+    t0=t-off
+    if t0<0: x=x[int(-t0*SR):]; t0=0
+    add(sfx,x,t0,pan=pan,gain=gain)
+S=place
+# opening dot -> line
+S('sweep_fast_small',0.75,'peak',0.35,hpf=300)
+# Everything you need.
+S('whoosh_fast_transition',0.80,'peak',0.45,hpf=250); S('hit_short_bass',0.80,'onset',0.55)
+S('whoosh_arrow',1.45,'peak',0.40,hpf=250,pan=-0.2); S('hit_short_bass',1.45,'onset',0.40)
+S('whoosh_cinematic_fast',1.75,'peak',0.45,hpf=250,pan=0.2); S('hit_short_bass',1.75,'onset',0.50)
+S('sweep_fast_small',2.30,'peak',0.30,hpf=400)
+# A .. Z
+S('whoosh_arrow',2.37,'peak',0.45,hpf=250,pan=-0.3); S('hit_short_bass',2.37,'onset',0.55)
+for k,tt in enumerate(np.linspace(3.05,3.85,7)): S('click_cool_interface',tt,'onset',0.20+0.02*k,hpf=800,pan=-0.3+0.1*k)
+S('whoosh_cinematic_fast',3.29,'peak',0.45,hpf=250,pan=0.3); S('hit_short_bass',3.29,'onset',0.55)
+S('swoosh_vacuum',3.95,'peak',0.40,hpf=300)
+# tap + products
+S('click_select',4.22,'onset',0.50); S('hit_short_bass',4.22,'onset',0.35)
+for i,(ta,pn) in enumerate(zip([4.6,4.85,5.1,5.35],[-0.4,-0.15,0.15,0.4])):
+    S('whoosh_arrow',ta-0.12,'peak',0.22,hpf=500,pan=pn); S('click_cool_interface',ta,'onset',0.40,hpf=500,pan=pn)
+S('swoosh_windy',6.20,'peak',0.40,hpf=300)
+# door
+S('riser_cinematic_trailer',7.70,'end',0.40,hpf=250)
+S('impact_whoosh_deep',6.36,'onset',0.60)
+# bloom -> logo
+S('swoosh_vacuum',7.70,'peak',0.45,hpf=300)
+S('impact_big_cinematic',7.82,'onset',0.75,lpf=9000)
+S('whoosh_arrow',8.40,'peak',0.35,hpf=300)
+S('hit_short_bass',8.83,'onset',0.55)
+S('sparkle_sweeping_intro',9.45,'peak',0.40,hpf=500)
+# end card
+S('sweep_fast_small',12.15,'peak',0.25,hpf=400)
+for i in range(6): S('click_cool_interface',12.35+i*0.09,'onset',0.12,hpf=900)
+# duck SFX under spoken words (they must never mask the VO), full level in gaps
+sg=10**(-15.0/20); sg_curve=(1-env)+sg*env
+sfx=sfx*sg_curve[None,:]
+sfx*=fade[None,:]
+for a_,b_ in words:
+    s=slice(int(a_*SR),int(b_*SR)); print('SFX %.2f-%.2f  VO %.1f dB  sfx %.1f dB  ratio %.1f'%(a_,b_,rms_db(VO[s]),rms_db(sfx[:,s]),rms_db(VO[s])-rms_db(sfx[:,s])))
+
 from scipy.io import wavfile
 def save(name,x): wavfile.write(name,SR,x.T.astype(np.float32))
-save('vo_stem.wav',VOs); save('music_stem.wav',mus_d); save('mix_raw.wav',VOs*1.0+mus_d)
-print('peak mix',np.abs(VOs+mus_d).max())
+save('vo_stem.wav',VOs); save('music_stem.wav',mus_d); save('sfx_stem.wav',sfx); save('mix_raw.wav',VOs*1.0+mus_d+sfx)
+print('peak mix',np.abs(VOs+mus_d+sfx).max())
