@@ -12,3 +12,10 @@ ADV/Amazon Ad/build/scene.html
 ADV/Amazon Ad/build/frames_v/
 ADV/Amazon Ad/build/sheet_v/
 ADV/Amazon Ad/build/sheet_final/
+ADV/Amazon Ad/build/seg/
+ADV/Amazon Ad/build/sheet3/
+ADV/Amazon Ad/build/sheet3.jpg
+ADV/Amazon Ad/build/sheet_v.jpg
+ADV/Amazon Ad/build/sheet_test.jpg
+ADV/Amazon Ad/build/*.bak
+ADV/Amazon Ad/build/nohup.out

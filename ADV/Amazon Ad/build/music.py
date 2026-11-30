@@ -153,8 +153,9 @@ S('whoosh_cinematic_fast',3.29,'peak',0.45,hpf=250,pan=0.3); S('hit_short_bass',
 S('swoosh_vacuum',3.95,'peak',0.40,hpf=300)
 # tap + products
 S('click_select',4.22,'onset',0.50); S('hit_short_bass',4.22,'onset',0.35)
-for i,(ta,pn) in enumerate(zip([4.6,4.85,5.1,5.35],[-0.4,-0.15,0.15,0.4])):
-    S('whoosh_arrow',ta-0.12,'peak',0.22,hpf=500,pan=pn); S('click_cool_interface',ta,'onset',0.40,hpf=500,pan=pn)
+for i,(ta,pn) in enumerate(zip([4.55,5.10,5.64],[-0.3,0.0,0.3])):   # heroes land on the 8th-note grid
+    S('whoosh_arrow',ta-0.12,'peak',0.30,hpf=400,pan=pn); S('click_cool_interface',ta,'onset',0.45,hpf=500,pan=pn); S('hit_short_bass',ta,'onset',0.30)
+S('click_select',5.92,'onset',0.30,hpf=600,pan=0.4)   # ring bead
 S('swoosh_windy',6.20,'peak',0.40,hpf=300)
 # door
 S('riser_cinematic_trailer',7.70,'end',0.40,hpf=250)
