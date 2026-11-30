@@ -7,3 +7,10 @@
 
 Official green measured from the PNG: RGB 30,215,96 (#1ED760).
 Spotify is a trademark of Spotify AB.
+
+## Sound effects (placeholders for the director's "FOUR Editors" library)
+Source: Mixkit (https://mixkit.co/free-sound-effects/), preview MP3s. Mixkit states its sound effects are free to use without attribution; re-check https://mixkit.co/license/ before publishing.
+IDs used: 1490 1492 1491 166 1465 1474 2299 788 1143 790 2669 2568 1109 2633 (shared with the Amazon ad) and 3005 2350 869 1714 1487 1485 1489 3115 2638 1469 (new for this ad).
+
+## Voice
+Maya (Higgsfield preset voice, ElevenLabs variant), 1 take used; Sienna take kept as an alternative (assets_in/vo/).

@@ -153,6 +153,24 @@ S('sparkle_sweeping_intro',12.95,'peak',0.38,hpf=500)
 S('click_select',13.78,'onset',0.50); S('click_cool_interface',13.80,'onset',0.35,hpf=600); S('hit_short_bass',13.78,'onset',0.30)
 S('sweep_fast_small',17.15,'peak',0.25,hpf=400)
 for i in range(6): S('click_cool_interface',17.35+i*0.09,'onset',0.12,hpf=900)
+# ---- v2: denser sound design ----
+for k,tt in enumerate([0.15,0.45,0.75]): S('pop_light',tt+0.02,'onset',0.35,hpf=600,pan=(k-1)*0.4)
+S('swell_short_scifi',1.0,'end',0.35,hpf=300)
+for base,n in [(1.0,7),(3.0,6),(5.04,10)]:
+    for i in range(n): S('click_cool_interface',base+0.04*i+0.04,'onset',0.10,hpf=1200,pan=(i%5-2)*0.2,rate=1.0+0.05*i)
+for ww in (1.0,3.0,5.04): S('whoosh_dagger',ww-0.02,'peak',0.35,hpf=500); S('sweep_magic',ww+0.15,'peak',0.18,hpf=700)
+S('sparkle_fairy',1.71,'onset',0.28,hpf=700); S('click_select',1.66,'onset',0.35)
+S('hit_metal',3.29,'onset',0.38,hpf=300); S('swoosh_fast',3.19,'peak',0.3,hpf=400)
+S('sparkle_fairy',5.71,'onset',0.25,hpf=700); S('click_select',5.66,'onset',0.30)
+for tt in (3.5,4.0,4.5): S('whoosh_air',tt-0.05,'peak',0.14,hpf=900,trim=0.6); S('hit_short_bass',tt,'onset',0.22,lpf=2000)
+S('whoosh_rocket',7.14,'peak',0.40,hpf=300,trim=2.0)
+for tt in (8.14,9.14,10.14): S('hit_short_bass',tt,'onset',0.32); S('sparkle_magic',tt,'onset',0.15,hpf=1000,trim=1.5)
+for tt,n in [(7.14,3),(8.31,4),(9.55,4)]:
+    S('whoosh_arrow',tt-0.05,'peak',0.25,hpf=500)
+    for i in range(n): S('pop_light',tt+0.22*i+0.05,'onset',0.18,hpf=800,pan=(i%3-1)*0.3)
+S('swoosh_flying',11.5,'peak',0.35,hpf=400); S('sweep_magic',11.8,'end',0.30,hpf=500)
+S('sparkle_magic',11.95,'onset',0.35,hpf=600); S('swoosh_fast',12.0,'peak',0.35,hpf=400); S('whoosh_air',11.81,'peak',0.2,hpf=500)
+S('pop_light',13.35,'onset',0.35); S('sparkle_fairy',13.8,'onset',0.22,hpf=800); S('whoosh_dagger',14.0,'peak',0.2,hpf=700)
 sg=10**(-10.0/20); sfx=sfx*((1-env)+sg*env)[None,:]; sfx*=fade[None,:]
 for a_,b_ in words:
     s=slice(int(a_*SR),int(b_*SR)); print('SFX %.2f-%.2f  ratio %.1f'%(a_,b_,rms_db(VO[s])-rms_db(sfx[:,s])))
