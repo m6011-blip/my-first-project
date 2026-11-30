@@ -7,7 +7,7 @@ Spec ad made for portfolio use. Not affiliated with or endorsed by Amazon.
 |---|---|
 | `Amazon_spec_FINAL_16x9.mp4` | 1920×1080, 60 fps, H.264 (CRF 12), AAC 320 kbps, 14.0 s (≈12 s ad + 2 s end card) |
 | `Amazon_spec_FINAL_9x16.mp4` | 1080×1920, 60 fps, same edit, re-laid-out for vertical (content kept inside the 15–75 % height safe zone) |
-| `Amazon_spec_master_audio_48k_24bit.wav` | Mastered stereo mix, -14 LUFS, true peak -1.2 dBTP |
+| `Amazon_spec_master_audio_48k_24bit.wav` | Mastered stereo mix, -14 LUFS, true peak -1.3 dBTP |
 | `stems/vo_stem_48k_float32.wav` | Jessica VO (HPF 90 Hz, +presence), at master gain |
 | `stems/music_stem_48k_float32.wav` | Original music generated in code (D major), ducked around the voice |
 | `stems/sfx_stem_48k_float32.wav` | All SFX, placed and ducked under the voice |
@@ -19,7 +19,7 @@ The three stems are 32-bit float at the same gain as the master, so `vo + music 
 Voice cues (s): 0.80 / 2.37 / 3.29 / 4.22 / 6.36 / 7.82 / 8.83 (see `brief/VO_TIMING.md`).
 
 ## Audio facts
-- Loudness: -14.0 LUFS integrated, true peak -1.2 dBTP.
+- Loudness: -14.0 LUFS integrated, true peak -1.3 dBTP.
 - Music sits 16.7–19.2 dB under the voice while words are spoken (target was ≥ 15 dB). Music has no compressor.
 - SFX are ducked 15 dB under speech; in the weakest window ("Delivered.") they are about 7 dB under the voice.
 - A final true-peak limiter (5 ms look-ahead) catches isolated voice transients: about 0.1 % of samples exceed the ceiling before limiting (pre-limiter peak ≈ +5 dBFS), so the heaviest peak is reduced by roughly 6–7 dB for a few milliseconds. No sustained gain reduction on the voice was intended, but check it by ear.
