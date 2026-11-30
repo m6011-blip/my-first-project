@@ -2,9 +2,9 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const [,, mode, a, b, o5]=process.argv; const outdir=(mode==="sheet")?b:o5; // mode: frames <shard> <count> | sheet
 (async()=>{
  const br=await chromium.launch({args:['--no-sandbox','--disable-gpu']});
- const pg=await br.newPage({viewport:{width:1920,height:1080}});
+ const VERT=!!process.env.VERT;const pg=await br.newPage({viewport:VERT?{width:1080,height:1920}:{width:1920,height:1080}});
  pg.on('pageerror',e=>console.error('PAGEERR',e.message));
- await pg.goto('file://'+path.resolve('scene.html'));await pg.evaluate(()=>window.ready);
+ await pg.goto('file://'+path.resolve('scene.html')+(VERT?'#v':''));await pg.evaluate(()=>window.ready);
  const total=await pg.evaluate(()=>window.TOTAL);
  fs.mkdirSync(outdir,{recursive:true});
  if(mode==='frames'){const sh=+a,cnt=+b;

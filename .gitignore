@@ -9,3 +9,6 @@ ADV/Amazon Ad/build/sheet_test/
 ADV/Amazon Ad/build/*.log
 ADV/Amazon Ad/build/*.wav
 ADV/Amazon Ad/build/scene.html
+ADV/Amazon Ad/build/frames_v/
+ADV/Amazon Ad/build/sheet_v/
+ADV/Amazon Ad/build/sheet_final/
