@@ -190,6 +190,48 @@ S('notification_magic',23.25,'onset',0.60); S('bell_notification',23.27,'onset',
 S('sparkle_sweeping_intro',23.7,'onset',0.30,hpf=600)
 fade=np.ones(N); nf=int(0.3*SR); fade[-nf:]=np.linspace(1,0,nf)**1.5
 sfx*=fade[None,:]; mus_d=mus*fade[None,:]
+# ---- voice-over: one clip per scene, onset aligned to each headline ----
+VOT=[0.60,3.35,6.35,9.35,12.35,15.35,18.35,21.25,None]
+vo=np.zeros(N); wins=[]; prev_end=0.0
+for i in range(9):
+    raw=subprocess.run(['ffmpeg','-v','error','-i','../assets_in/vo/vo%d.mp3'%i,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
+    x=hp(np.frombuffer(raw,dtype=np.float32).astype(np.float64),90,2)
+    idx=np.where(np.abs(x)>0.04*np.abs(x).max())[0]; a=max(0,idx[0]-int(0.02*SR)); b=min(len(x),idx[-1]+int(0.05*SR)); x=x[a:b]; x=x/np.abs(x).max()*0.8
+    # compress internal pauses longer than 0.22 s to 0.12 s
+    q=np.abs(x)<0.03; out_=[];i1=0;L=len(x)
+    while i1<L:
+        if q[i1]:
+            j1=i1
+            while j1<L and q[j1]: j1+=1
+            gap=j1-i1
+            out_.append(x[i1:i1+int(0.12*SR)] if gap>int(0.22*SR) else x[i1:j1]); i1=j1
+        else:
+            j1=i1
+            while j1<L and not q[j1]: j1+=1
+            out_.append(x[i1:j1]); i1=j1
+    x=np.concatenate(out_)
+    t0=VOT[i] if VOT[i] is not None else prev_end+0.2
+    dur=len(x)/SR
+    limit=(VOT[i+1]-0.12 if (i<8 and VOT[i+1]) else (23.6 if i==7 else 24.85))-t0
+    if dur>limit: rate=min(1.25,dur/limit); x=np.interp(np.arange(0,len(x)-1,rate),np.arange(len(x)),x); dur=len(x)/SR
+    fi=int(0.01*SR); x[:fi]*=np.linspace(0,1,fi); x[-fi:]*=np.linspace(1,0,fi)
+    i0=int(t0*SR); vo[i0:i0+len(x)]+=x[:N-i0]; wins.append((t0,t0+dur)); prev_end=t0+dur
+print('VO windows',[(round(a_,2),round(b_,2)) for a_,b_ in wins])
+act=np.zeros(N)
+for k_,(a_,b_) in enumerate(wins): act[int((a_-0.03)*SR):int((b_+0.08)*SR)]=1
+dec=48; a_d=act[::dec]; y=0.0; ka=np.exp(-1/(0.03*SR/dec)); kr=np.exp(-1/(0.25*SR/dec)); env=np.zeros_like(a_d)
+for i_,v in enumerate(a_d):
+    k=ka if v>y else kr; y=k*y+(1-k)*v; env[i_]=y
+env=np.interp(np.arange(N),np.arange(len(env))*dec,env)
+def rms_db(x): return 20*np.log10(np.sqrt(np.mean(x**2))+1e-12)
+need=0.0
+for a_,b_ in wins:
+    s_=slice(int(a_*SR),int(b_*SR)); need=max(need,rms_db(mus_d[:,s_])-(rms_db(vo[s_])-18.0))
+gm=10**(-max(need,6.0)/20); mus_d=mus_d*((1-env)+gm*env)[None,:]
+sfx=sfx*((1-env)+10**(-24/20)*env)[None,:]
+for a_,b_ in wins:
+    s_=slice(int(a_*SR),int(b_*SR)); print('%.2f-%.2f  VO %.1f dB  music ratio %.1f  sfx ratio %.1f'%(a_,b_,rms_db(vo[s_]),rms_db(vo[s_])-rms_db(mus_d[:,s_]),rms_db(vo[s_])-rms_db(sfx[:,s_])))
+VOs=np.stack([vo,vo])*fade[None,:]
 # ---- audio-reactive data from the music (30 fps) ----
 mono=mus.mean(0); nfr=int(DUR*FPS); NB=32; edges=np.geomspace(50,12000,NB+1); win=2048
 bands=np.zeros((nfr,NB))
@@ -210,5 +252,5 @@ for ks_ in np.where(kick_trig>0)[0]:
 json.dump({'fps':FPS,'bands':np.round(sm,3).tolist(),'kick':np.round(kick_env,3).tolist()},open('audio.json','w'))
 from scipy.io import wavfile
 def save(name,x): wavfile.write(name,SR,x.T.astype(np.float32))
-save('music_stem.wav',mus_d); save('sfx_stem.wav',sfx); save('mix_raw.wav',mus_d+sfx)
-print('peak',np.abs(mus_d+sfx).max(),'frames',nfr)
+save('vo_stem.wav',VOs); save('music_stem.wav',mus_d); save('sfx_stem.wav',sfx); save('mix_raw.wav',VOs+mus_d+sfx)
+print('peak',np.abs(VOs+mus_d+sfx).max(),'frames',nfr)
