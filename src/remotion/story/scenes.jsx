@@ -2,6 +2,7 @@ import {AbsoluteFill, useCurrentFrame, interpolate} from 'remotion';
 import {C, AR, SERIF, MONO, W, H} from './theme.js';
 import {ramp, ease, clamp, fmt, rand} from './util.js';
 import {Portrait} from './Portrait.jsx';
+import {Photo} from './Photo.jsx';
 import {Planet} from './Planet.jsx';
 import {Grid, Bricks, Text, Pop, Tear, Paper, Sticker} from './bits.jsx';
 
@@ -40,7 +41,7 @@ export const S1 = () => {
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <Center>
-        <Portrait size={820} reveal={ramp(f, 0, 38, 0, 1)} glasses tint="#161616" step={16} />
+        <div style={{clipPath: `circle(${ramp(f, 0, 36, 0, 75)}% at 50% 45%)`, opacity: ramp(f, 0, 10)}}><Photo src="sundar.jpg" w={820} h={900} mode="halftone" dot={13} pos="40% 15%" /></div>
       </Center>
     </AbsoluteFill>
   );
@@ -53,8 +54,8 @@ export const S2 = () => {
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <Grid x={W / 2 - 410} y={140} w={820} h={800} color="rgba(0,0,0,0.18)" />
-      <Center><Portrait size={820} glasses tint="#161616" step={16} /></Center>
-      <div style={{position: 'absolute', left: W / 2 - 330 * bar, top: 420, width: 660 * bar, height: 120, background: C.ink, overflow: 'hidden'}}>
+      <Center><Photo src="sundar.jpg" w={820} h={800} mode="halftone" dot={13} pos="40% 12%" /></Center>
+      <div style={{position: 'absolute', left: W / 2 - 330 * bar, top: 400, width: 660 * bar, height: 120, background: C.ink, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: -40, background: 'radial-gradient(circle at 40% 50%, #e8c9a8, #8b4a45 60%, #2a1520)'}} />
       </div>
       <Pop f={f} at={14} style={{position: 'absolute', left: W / 2 + 480, top: 400}}>
@@ -198,8 +199,8 @@ export const S8 = () => {
         <div style={{position: 'absolute', top: -20, fontFamily: MONO, fontWeight: 700, fontSize: 150, lineHeight: 1.0, color: blue > 0.5 ? '#0a1a66' : '#111', letterSpacing: 6, textAlign: 'center', transform: `translateY(${ramp(f, 0, 14, -60, 0)}px)`}}>
           OPENAI<br />DEVDAY
         </div>
-        <div style={{position: 'absolute', bottom: -60, transform: `translateY(${ramp(f, 0, 18, 200, 0)}px)`}}>
-          <Figure />
+        <div style={{position: 'absolute', bottom: -10, transform: `translateY(${ramp(f, 0, 18, 200, 0)}px)`}}>
+          <Photo src="sam2.jpg" w={560} h={720} mode="color" pos="50% 25%" />
         </div>
       </Center>
     </AbsoluteFill>
@@ -211,7 +212,7 @@ export const S9 = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: '#0a1470'}}>
-      <Center style={{opacity: 0.85}}><Portrait size={900} tint="#2f4bff" step={14} /></Center>
+      <Center><Photo src="sam2.jpg" w={900} h={1080} mode="duo" tint="#1c2fd0" pos="50% 18%" /></Center>
       <div style={{position: 'absolute', left: 80, top: 80, fontFamily: AR, direction: 'rtl', color: '#fff', fontSize: 34, opacity: ramp(f, 6, 14)}}>30 نوفمبر 2022</div>
       <Center>
         <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 340, color: '#d9d3c0', letterSpacing: -6, transform: `scale(${ramp(f, 0, 16, 1.15, 1)})`, opacity: ramp(f, 0, 6)}}>
@@ -234,7 +235,7 @@ export const S10 = () => {
         <div style={{width: 700, height: 560, background: '#050505', color: '#eee', fontFamily: 'Helvetica, Arial, sans-serif', padding: 40, transform: `scale(${ramp(f, 0, 14, 0.9, 1)})`}}>
           <div style={{fontSize: 18, color: '#777'}}>December 1st, 2022</div>
           <div style={{fontSize: 30, marginTop: 14, lineHeight: 1.3}}>ChatGPT went viral. 100k people have tried this so far.</div>
-          <div style={{marginTop: 50}}><Figure scale={0.45} /></div>
+          <div style={{marginTop: 40}}><Photo src="sam2.jpg" w={260} h={300} mode="bw" pos="50% 20%" /></div>
         </div>
       </Center>
       <Pop f={f} at={6} style={{position: 'absolute', right: 140, top: 130}}>
@@ -253,7 +254,7 @@ export const S11 = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: C.orange}}>
-      <Center style={{opacity: 0.6}}><Figure color="#7a2b12" scale={1.4} /></Center>
+      <Center style={{opacity: 0.85}}><Photo src="sam2.jpg" w={760} h={1080} mode="duo" tint="#ee5a1c" pos="50% 20%" /></Center>
       <Center>
         <div style={{transform: `scale(${ramp(f, 0, 12, 1.4, 1)})`, textAlign: 'center'}}>
           <Text size={250} color="#f1ece0">مليون</Text>
@@ -275,7 +276,7 @@ export const S12 = () => {
       </Pop>
       <Center>
         <div style={{width: 1300, height: 360, background: 'linear-gradient(90deg, #c9b0e8, #e9d6f5)', clipPath: 'polygon(0 6%, 100% 0, 98% 94%, 2% 100%)', overflow: 'hidden', position: 'relative', transform: `scaleX(${ramp(f, 0, 14)})`}}>
-          <div style={{position: 'absolute', left: 380, top: 20, transform: 'scale(.9)'}}><Figure color="#d9a98a" scale={0.6} /></div>
+          <Photo src="sam2.jpg" w={1300} h={360} mode="color" pos="50% 22%" scale={1.7} style={{mixBlendMode: 'multiply'}} />
           <div style={{position: 'absolute', left: 0, bottom: 0, width: '100%', height: 24, background: '#8b4a2b'}} />
         </div>
       </Center>
@@ -297,7 +298,7 @@ export const S13 = () => {
     <AbsoluteFill style={{background: '#161212'}}>
       <Grid x={W / 2 - 220} y={110} w={440} h={820} color="rgba(255,255,255,.3)" />
       <div style={{position: 'absolute', left: W / 2 - 220, top: 110, width: 440, height: 820, background: '#8e8e8e', overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: -190, top: 30, filter: 'grayscale(1)'}}><Portrait size={820} glasses beard tint="#1a1a1a" bg="#bdbdbd" step={14} /></div>
+        <Photo src="sundar.jpg" w={440} h={820} mode="bw" pos="38% 18%" />
       </div>
       <div style={{position: 'absolute', right: 160, top: 400, opacity: ramp(f, 12, 22), transform: `translateX(${ramp(f, 12, 24, 100, 0)}px)`}}>
         <Text size={130} color={C.red}>الإنذار</Text>
@@ -317,8 +318,8 @@ export const S14 = () => {
   return (
     <AbsoluteFill style={{background: '#b7b5b0'}}>
       <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(90deg, #cfcdc8 0 80px, #a9a7a2 80px 160px)'}} />
-      <Center style={{transform: `scale(${ramp(f, 0, 90, 1, 1.08, (x) => x)})`}}>
-        <Portrait size={1000} glasses beard tint="#2a2a2a" step={16} />
+      <Center style={{transform: `scale(${ramp(f, 0, 90, 1, 1.08, (x) => x)})`, right: 300}}>
+        <Photo src="sundar.jpg" w={860} h={1080} mode="bw" pos="45% 12%" />
       </Center>
       <div style={{position: 'absolute', right: 260, top: 250, fontFamily: SERIF, color: '#f1ede4', fontSize: 28, letterSpacing: 3, opacity: ramp(f, 4, 12)}}>2024</div>
       <div style={{position: 'absolute', right: 210, top: 300, textAlign: 'center', opacity: ramp(f, 16, 26)}}>
@@ -416,7 +417,7 @@ export const S19 = () => {
   return (
     <AbsoluteFill style={{background: '#4c78f5'}}>
       <div style={{position: 'absolute', top: -20, width: '100%', textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 150, lineHeight: 1, color: '#0a1a66', letterSpacing: 6}}>OPENAI<br />DEVDAY</div>
-      <Center><div style={{position: 'absolute', bottom: -60}}><Figure /></div></Center>
+      <Center><div style={{position: 'absolute', bottom: -10}}><Photo src="sam2.jpg" w={560} h={720} mode="color" pos="50% 25%" /></div></Center>
       <Center>
         <div style={{position: 'absolute', bottom: 120, transform: `scale(${ramp(f, 0, 8, 1.4, 1)})`}}>
           <Text size={180} color="#fff" style={{textShadow: '0 6px 24px rgba(0,0,0,.35)'}}>حسّن</Text>
