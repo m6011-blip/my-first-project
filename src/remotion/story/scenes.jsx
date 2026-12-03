@@ -15,7 +15,7 @@ export const S0 = () => {
   const f = useCurrentFrame();
   const s = ramp(f, 0, 20, 0.4, 1);
   const spin = f * 1.5;
-  const out = ramp(f, 100, 120, 1, 0);
+  const out = ramp(f, 72, 88, 1, 0);
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <Center style={{flexDirection: 'row', gap: 120, opacity: out}}>
@@ -41,7 +41,7 @@ export const S1 = () => {
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <Center>
-        <div style={{clipPath: `circle(${ramp(f, 0, 36, 0, 75)}% at 50% 45%)`, opacity: ramp(f, 0, 10)}}><Photo src="sundar.jpg" w={820} h={900} mode="halftone" dot={13} pos="40% 15%" /></div>
+        <div style={{clipPath: `circle(${ramp(f, 0, 26, 0, 75)}% at 50% 45%)`, opacity: ramp(f, 0, 10)}}><Photo src="sundar.jpg" w={820} h={900} mode="halftone" dot={13} pos="40% 15%" /></div>
       </Center>
     </AbsoluteFill>
   );
@@ -68,10 +68,10 @@ export const S2 = () => {
 // ---- 3: planet + chat ----
 export const S3 = () => {
   const f = useCurrentFrame();
-  const px = interpolate(f, [0, 30, 60], [W / 2 - 250, W / 2 - 250, 260 - 300], clamp);
+  const px = interpolate(f, [0, 20, 45], [W / 2 - 250, W / 2 - 250, 260 - 300], clamp);
   const ps = interpolate(f, [0, 90], [1, 1.12], clamp);
   const msg = 'tell me what I would see if I visited';
-  const typed = msg.slice(0, Math.floor(ramp(f, 40, 80, 0, msg.length, (x) => x)));
+  const typed = msg.slice(0, Math.floor(ramp(f, 22, 58, 0, msg.length, (x) => x)));
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <div style={{position: 'absolute', left: px, top: H / 2 - 250, transform: `scale(${ps})`}}>
@@ -81,7 +81,7 @@ export const S3 = () => {
         <div style={{fontSize: 20, color: '#9aa'}}>LaMDA</div>
         <div style={{fontSize: 40, color: '#5a7bb5', marginTop: 10, lineHeight: 1.3}}>I sense your excitement.<br />Ask me anything.</div>
         <div style={{fontSize: 40, color: '#666', textAlign: 'right', marginTop: 90, minHeight: 110}}>{typed}</div>
-        {f > 82 && (
+        {f > 62 && (
           <>
             <div style={{fontSize: 20, color: '#9aa', marginTop: 40}}>LaMDA</div>
             <div style={{fontSize: 40, color: '#5a7bb5'}}>You</div>
@@ -143,18 +143,18 @@ export const S5 = () => {
 // ---- 6: planet in frame, paper tear, "لا" ----
 export const S6 = () => {
   const f = useCurrentFrame();
-  const tilt = ramp(f, 40, 60, 0, -2);
+  const tilt = ramp(f, 22, 36, 0, -2);
   return (
     <AbsoluteFill style={{background: C.cream}}>
-      <Center style={{transform: `rotate(${tilt}deg) translateX(${ramp(f, 40, 70, 0, -120)}px)`}}>
+      <Center style={{transform: `rotate(${tilt}deg) translateX(${ramp(f, 22, 46, 0, -120)}px)`}}>
         <div style={{width: 1100, height: 700, background: '#0b0b0d', position: 'relative', overflow: 'hidden'}}>
           <div style={{position: 'absolute', left: 420, top: 70}}><Planet size={420} gray rot={f} /></div>
           <div style={{position: 'absolute', left: 90, bottom: 40, width: 60, height: 230, background: 'linear-gradient(#ddd, #555)', borderRadius: 30}} />
           <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 80, background: 'radial-gradient(ellipse at 50% 100%, #ddd, transparent 70%)'}} />
-          <Tear f={f} at={40} color={C.cream} />
+          <Tear f={f} at={22} color={C.cream} />
         </div>
       </Center>
-      <Pop f={f} at={48} style={{position: 'absolute', right: 260, top: H / 2 - 100}}>
+      <Pop f={f} at={32} style={{position: 'absolute', right: 260, top: H / 2 - 100}}>
         <Text size={230} color={C.cobalt}>لا</Text>
       </Pop>
     </AbsoluteFill>
@@ -226,8 +226,8 @@ export const S9 = () => {
 // ---- 10: tweet + 100 ألف ----
 export const S10 = () => {
   const f = useCurrentFrame();
-  const n = Math.floor(ramp(f, 40, 100, 0, 100, (x) => x));
-  const pop = ramp(f, 42, 56);
+  const n = Math.floor(ramp(f, 18, 62, 0, 100, (x) => x));
+  const pop = ramp(f, 20, 32);
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <Grid x={380} y={120} w={1160} h={840} color="rgba(0,0,0,.15)" />
@@ -268,7 +268,7 @@ export const S11 = () => {
 // ---- 12: two months, 100 million ----
 export const S12 = () => {
   const f = useCurrentFrame();
-  const n = ramp(f, 10, 70, 0, 100, (x) => x);
+  const n = ramp(f, 8, 46, 0, 100, (x) => x);
   return (
     <AbsoluteFill style={{background: C.cream}}>
       <Pop f={f} at={0} style={{position: 'absolute', top: 120, width: '100%', textAlign: 'center'}}>
@@ -283,8 +283,8 @@ export const S12 = () => {
       <div style={{position: 'absolute', bottom: 130, width: '100%', textAlign: 'center', opacity: ramp(f, 12, 24)}}>
         <Text size={120} color={C.cobalt} style={{display: 'inline-block'}}>{fmt(n)} مليون</Text>
       </div>
-      {f > 80 && (
-        <div style={{position: 'absolute', left: W / 2 - 330, top: 330, width: 660, height: 200, background: '#f0ede4', border: '6px solid #b5622a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 150, color: '#333', transform: `scale(${ramp(f, 80, 92, 0.6, 1)})`}}>100M</div>
+      {f > 52 && (
+        <div style={{position: 'absolute', left: W / 2 - 330, top: 330, width: 660, height: 200, background: '#f0ede4', border: '6px solid #b5622a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 150, color: '#333', transform: `scale(${ramp(f, 52, 62, 0.6, 1)})`}}>100M</div>
       )}
     </AbsoluteFill>
   );
@@ -378,12 +378,12 @@ export const S16 = () => {
 // ---- 17: paper plane ----
 export const S17 = () => {
   const f = useCurrentFrame();
-  const x = ramp(f, 0, 45, -500, 500, (t) => t);
-  const y = ramp(f, 0, 45, 120, -120, (t) => t);
+  const x = ramp(f, 0, 21, -500, 500, (t) => t);
+  const y = ramp(f, 0, 21, 120, -120, (t) => t);
   return (
     <AbsoluteFill style={{background: '#6a8ef2'}}>
       <Center>
-        <div style={{transform: `translate(${x}px, ${y}px) rotate(-8deg) scale(${ramp(f, 0, 45, 1, 1.3)})`}}>
+        <div style={{transform: `translate(${x}px, ${y}px) rotate(-8deg) scale(${ramp(f, 0, 21, 1, 1.3)})`}}>
           <svg width="900" height="420" viewBox="0 0 900 420">
             <polygon points="0,200 880,230 300,260" fill="#2a47e8" />
             <polygon points="0,200 880,230 380,120" fill="#3a5bf0" />
