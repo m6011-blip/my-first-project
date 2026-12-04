@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0820;font-family:'Noto Kufi Arabic',sans-serif;color:#fff}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2a1b6e,#0b0820 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:80px 80px}
+.logo{width:180px;height:180px;margin-bottom:50px}
+h1{font-size:150px;font-weight:900;line-height:1.3;display:flex;gap:40px;overflow:hidden;padding:0 20px}
+h1 span{display:inline-block;background:linear-gradient(90deg,#7c5cff,#27e1c1);-webkit-background-clip:text;color:transparent}
+.sub{font-size:48px;font-weight:300;opacity:.85;margin-top:20px}
+h2{font-size:84px;font-weight:800;margin-bottom:70px}
+.cards{display:flex;gap:60px}
+.card{width:480px;height:520px;border-radius:44px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.card svg{width:200px;height:200px}
+.card b{font-size:64px;font-weight:800}.card i{font-style:normal;font-size:34px;opacity:.7}
+.stats{display:flex;gap:110px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:26px}
+.ringwrap{position:relative;width:360px;height:360px}
+.ringwrap svg{width:360px;height:360px;transform:rotate(-90deg)}
+.num{direction:ltr;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900}
+.stat span{font-size:46px;font-weight:600}
+.btn{margin-top:70px;padding:34px 110px;border-radius:100px;font-size:62px;font-weight:800;background:linear-gradient(90deg,#7c5cff,#27e1c1);box-shadow:0 20px 80px rgba(124,92,255,.6)}
+#wipe{position:absolute;inset:0;background:#7c5cff;transform:translateX(100%)}
+#wipe2{position:absolute;inset:0;background:#27e1c1;transform:translateX(100%)}
+</style></head><body>
+<div id="stage">
+<div class="blob" id="b1" style="width:700px;height:700px;background:#7c5cff;left:-100px;top:-150px"></div>
+<div class="blob" id="b2" style="width:600px;height:600px;background:#27e1c1;right:-100px;bottom:-150px"></div>
+<div class="blob" id="b3" style="width:500px;height:500px;background:#ff4fa3;right:300px;top:-200px;opacity:.3"></div>
+<div class="grid" id="grid"></div>
+
+<div class="scene" id="s1">
+ <svg class="logo" viewBox="0 0 200 200"><circle class="lr" cx="100" cy="100" r="90" fill="none" stroke="#27e1c1" stroke-width="8" stroke-dasharray="566" stroke-dashoffset="566"/><path class="lp" d="M60 130 L100 50 L140 130 Z" fill="none" stroke="#7c5cff" stroke-width="12" stroke-linejoin="round" stroke-dasharray="320" stroke-dashoffset="320"/><circle class="ld" cx="100" cy="100" r="14" fill="#fff"/></svg>
+ <h1 id="title"><span>فكرتك</span><span>تتحرك</span></h1>
+ <div class="sub" id="sub">صناعة محتوى مرئي بجودة احترافية</div>
+</div>
+
+<div class="scene" id="s2">
+ <h2 id="h2a">خدماتنا</h2>
+ <div class="cards">
+  <div class="card c"><svg viewBox="0 0 100 100" fill="none" stroke="#7c5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="15" width="70" height="70" rx="14"/><circle class="draw" cx="38" cy="40" r="9" stroke="#27e1c1"/><path class="draw" d="M20 72 L42 52 L58 66 L70 56 L82 68" stroke="#27e1c1"/></svg><b>تصميم</b><i>هوية بصرية متكاملة</i></div>
+  <div class="card c"><svg viewBox="0 0 100 100" fill="none" stroke="#7c5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M35 30 L15 50 L35 70"/><path class="draw" d="M65 30 L85 50 L65 70"/><path class="draw" d="M56 22 L44 78" stroke="#27e1c1"/></svg><b>تطوير</b><i>مواقع وتطبيقات سريعة</i></div>
+  <div class="card c"><svg viewBox="0 0 100 100" fill="none" stroke="#7c5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M12 82 L12 18"/><path class="draw" d="M12 82 L88 82"/><path class="draw" d="M22 68 L42 46 L58 58 L84 24" stroke="#27e1c1"/><path class="draw" d="M70 24 L84 24 L84 38" stroke="#27e1c1"/></svg><b>نمو</b><i>نتائج قابلة للقياس</i></div>
+ </div>
+</div>
+
+<div class="scene" id="s3">
+ <h2 id="h2b">أرقام تتحدث</h2>
+ <div class="stats">
+  <div class="stat st"><div class="ringwrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="ring" data-p="1" cx="60" cy="60" r="52" fill="none" stroke="#7c5cff" stroke-width="9" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/></svg><div class="num" data-to="250" data-suf="+">0</div></div><span>مشروع منجز</span></div>
+  <div class="stat st"><div class="ringwrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="ring" data-p=".98" cx="60" cy="60" r="52" fill="none" stroke="#27e1c1" stroke-width="9" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/></svg><div class="num" data-to="98" data-suf="%">0</div></div><span>رضا العملاء</span></div>
+  <div class="stat st"><div class="ringwrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="ring" data-p=".75" cx="60" cy="60" r="52" fill="none" stroke="#ff4fa3" stroke-width="9" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/></svg><div class="num" data-to="15" data-suf="+">0</div></div><span>سنة خبرة</span></div>
+ </div>
+</div>
+
+<div class="scene" id="s4">
+ <h1 id="cta" style="font-size:130px"><span>ابدأ مشروعك اليوم</span></h1>
+ <div class="btn" id="btn">تواصل معنا</div>
+</div>
+
+<div id="wipe"></div><div id="wipe2"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+gsap.ticker.lagSmoothing(0);
+const tl=gsap.timeline({paused:true});
+gsap.set(['#s2','#s3','#s4'],{autoAlpha:0});
+// ambient motion over entire 13s
+gsap.to('#b1',{x:300,y:200,duration:13,ease:'sine.inOut'});
+gsap.to('#b2',{x:-300,y:-150,duration:13,ease:'sine.inOut'});
+gsap.to('#b3',{x:-400,y:300,duration:13,ease:'sine.inOut'});
+gsap.to('#grid',{backgroundPosition:'0px 240px',duration:13,ease:'none'});
+// scene 1: 0-3.2
+tl.from('.logo',{scale:0,rotation:-90,duration:.9,ease:'back.out(1.7)'},0.1)
+  .to('.lr',{strokeDashoffset:0,duration:1,ease:'power2.inOut'},0.2)
+  .to('.lp',{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},0.5)
+  .from('.ld',{scale:0,transformOrigin:'50% 50%',duration:.5,ease:'elastic.out(1,.5)'},1.1)
+  .from('#title span',{yPercent:120,rotation:6,duration:.9,stagger:.18,ease:'power4.out'},1)
+  .from('#sub',{opacity:0,y:30,duration:.8,ease:'power3.out'},1.8)
+  .to('.logo',{y:-12,duration:1,yoyo:true,repeat:1,ease:'sine.inOut'},1.6)
+  // wipe 1 at 3.0
+  .fromTo('#wipe',{x:'100%'},{x:'-100%',duration:.9,ease:'power3.inOut'},2.9)
+  .set('#s1',{autoAlpha:0},3.4).set('#s2',{autoAlpha:1},3.4)
+  .fromTo('#wipe2',{x:'100%'},{x:'-100%',duration:.9,ease:'power3.inOut'},3.05)
+  // scene 2: 3.4-7
+  .from('#h2a',{y:-60,opacity:0,duration:.7,ease:'power3.out'},3.6)
+  .from('.c',{y:200,opacity:0,rotationX:-40,duration:.9,stagger:.2,ease:'back.out(1.4)'},3.8)
+  .fromTo('.draw',{strokeDasharray:200,strokeDashoffset:200},{strokeDashoffset:0,duration:1,stagger:.1,ease:'power2.inOut'},4.4)
+  .to('.c',{y:-14,duration:1,stagger:.15,yoyo:true,repeat:1,ease:'sine.inOut'},5.6)
+  .to('#s2',{scale:.92,opacity:0,duration:.6,ease:'power2.in'},6.5)
+  // scene 3: 7-10
+  .set('#s2',{autoAlpha:0},7.1).set('#s3',{autoAlpha:1},7.1)
+  .from('#h2b',{scale:.6,opacity:0,duration:.7,ease:'back.out(1.6)'},7.1)
+  .from('.st',{y:120,opacity:0,duration:.8,stagger:.18,ease:'power3.out'},7.4)
+  .to('.ring',{strokeDashoffset:(i,el)=>327*(1-el.dataset.p),duration:1.8,stagger:.15,ease:'power2.out'},7.8)
+  .to('#s3',{scale:1.08,opacity:0,duration:.6,ease:'power2.in'},9.6)
+  // scene 4: 10.3-13
+  .set('#s3',{autoAlpha:0},10.2).set('#s4',{autoAlpha:1},10.2)
+  .from('#cta span',{yPercent:120,duration:.9,ease:'power4.out'},10.3)
+  .from('#btn',{scale:0,duration:.8,ease:'elastic.out(1,.55)'},10.9)
+  .to('#btn',{scale:1.08,duration:.5,yoyo:true,repeat:3,ease:'sine.inOut'},11.8);
+// counters
+document.querySelectorAll('.num').forEach((el,i)=>{const o={v:0};tl.to(o,{v:+el.dataset.to,duration:1.8,ease:'power2.out',onUpdate(){el.textContent=Math.round(o.v)+el.dataset.suf}},7.8+i*.15)});
+window.DURATION=13;
+window.seek=t=>{tl.time(t);gsap.globalTimeline.time(t)};
+</script></body></html>
