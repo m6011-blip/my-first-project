@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070a1a;font-family:'Noto Kufi Arabic',sans-serif;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#0d1236 0%,#070a1a 60%,#12082e 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:90px 90px}
+.scene{position:absolute;inset:0}
+.abs{position:absolute;left:0;width:1080px;text-align:center}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.gold{color:#ffc83d}.cyan{color:#27e1c1}.red{color:#ff4d5e}.green{color:#3dff8f}
+#top{position:absolute;top:130px;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:22px;z-index:20}
+#pill{font-size:34px;font-weight:700;padding:12px 40px;border-radius:60px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+#pbar{width:760px;height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden;direction:ltr}
+#pfill{width:100%;height:100%;background:linear-gradient(90deg,#7c5cff,#27e1c1);transform-origin:0 50%;transform:scaleX(0)}
+.h{font-size:104px;font-weight:900;line-height:1.35}
+.m{font-size:64px;font-weight:700;line-height:1.4}
+.s{font-size:46px;font-weight:500;opacity:.85}
+.year{font-size:300px;font-weight:900;line-height:1;background:linear-gradient(180deg,#ffc83d,#ff8a3d);-webkit-background-clip:text;color:transparent}
+.big{font-size:230px;font-weight:900;line-height:1}
+.rk{position:absolute;overflow:visible}
+.fl{opacity:0;transform-box:fill-box;transform-origin:50% 0}
+.card{position:absolute;left:90px;width:900px;border-radius:50px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);padding:50px 30px;text-align:center}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#7c5cff,#27e1c1);transform:translateY(100%);z-index:30}
+#flash{position:absolute;inset:0;opacity:0;z-index:25}
+.burst{position:absolute;border-radius:50%;opacity:0}
+.cta{display:inline-block;margin-top:50px;padding:34px 110px;border-radius:100px;font-size:64px;font-weight:800;background:linear-gradient(90deg,#7c5cff,#27e1c1);box-shadow:0 20px 80px rgba(124,92,255,.6)}
+</style></head><body>
+<div id="stage">
+<div class="blob" id="b1" style="width:800px;height:800px;background:#7c5cff;left:-250px;top:100px"></div>
+<div class="blob" id="b2" style="width:700px;height:700px;background:#27e1c1;right:-250px;bottom:250px;opacity:.35"></div>
+<div class="blob" id="b3" style="width:600px;height:600px;background:#ff4fa3;right:-100px;top:-100px;opacity:.28"></div>
+<div class="grid" id="grid"></div>
+
+<div id="top"><div id="pill">قصص النجاح · الحلقة 1</div><div id="pbar"><div id="pfill"></div></div></div>
+
+<!-- S1 hook -->
+<div class="scene" id="s1">
+  <div id="r1" class="rk"></div>
+  <div class="abs h" id="s1a" style="top:980px;font-size:92px;white-space:nowrap">أنفق ثروته كلها</div>
+  <div class="abs h gold" id="s1b" style="top:1130px;font-size:92px;white-space:nowrap">وكاد يخسر كل شيء</div>
+  <div class="abs m cyan" id="s1c" style="top:1420px">قصة إيلون ماسك</div>
+</div>
+
+<!-- S2 1971 -->
+<div class="scene" id="s2">
+  <div class="abs year ltr" id="yr1" style="top:330px">1900</div>
+  <div class="abs m" id="s2a" style="top:690px">بريتوريا · جنوب أفريقيا</div>
+  <div class="card" id="s2card" style="top:880px">
+    <div class="s" id="s2b">في عمر 12 سنة</div>
+    <div class="m" id="s2c" style="margin-top:14px">باع أول لعبة برمجها بـ</div>
+    <div class="big cyan ltr" id="n500" style="font-size:210px;margin-top:10px">$0</div>
+  </div>
+</div>
+
+<!-- S3 1999 -->
+<div class="scene" id="s3">
+  <div class="abs year ltr" id="yr2" style="top:330px">1999</div>
+  <div class="abs m" id="s3a" style="top:690px">باع شركته الأولى <span class="cyan ltr">Zip2</span></div>
+  <div class="abs big gold ltr" id="n307" style="top:850px;font-size:240px">$0M</div>
+  <div id="bar3" style="position:absolute;left:290px;width:500px;height:0;bottom:440px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#ffc83d,#ff8a3d)"></div>
+  <div class="abs s" id="s3b" style="top:1520px">أول ثروة… وهو في الـ 28</div>
+</div>
+
+<!-- S4 2002 -->
+<div class="scene" id="s4">
+  <div class="abs year ltr" id="yr3" style="top:330px">2002</div>
+  <div class="abs m" id="s4a" style="top:690px">باع <span class="cyan ltr">PayPal</span> إلى <span class="cyan ltr">eBay</span> بـ</div>
+  <div class="abs big gold ltr" id="n15" style="top:810px;font-size:250px">$0B</div>
+  <div class="abs m" id="s4b" style="top:1130px">ثم وضع ثروته في حلم مجنون…</div>
+  <div class="abs h cyan ltr" id="s4c" style="top:1260px;font-size:140px">SpaceX</div>
+  <div id="r4" class="rk"></div>
+</div>
+
+<!-- S5 failures -->
+<div class="scene" id="s5">
+  <div class="abs h" id="s5a" style="top:330px">أول 3 محاولات إطلاق</div>
+  <div id="ground" style="position:absolute;left:90px;width:900px;height:6px;top:1330px;background:rgba(255,255,255,.3);border-radius:4px"></div>
+  <div id="r5a" class="rk"></div><div id="r5b" class="rk"></div><div id="r5c" class="rk"></div>
+  <div class="abs red" id="m1" style="left:90px;width:270px;top:640px;font-size:170px;font-weight:900;opacity:0">✗</div><div class="abs red" id="m2" style="left:405px;width:270px;top:640px;font-size:170px;font-weight:900;opacity:0">✗</div><div class="abs red" id="m3" style="left:720px;width:270px;top:640px;font-size:170px;font-weight:900;opacity:0">✗</div><div class="burst" id="x1"></div><div class="burst" id="x2"></div><div class="burst" id="x3"></div>
+  <div class="abs s ltr" style="left:90px;width:270px;top:1350px;font-weight:700">2006</div>
+  <div class="abs s ltr" style="left:405px;width:270px;top:1350px;font-weight:700">2007</div>
+  <div class="abs s ltr" style="left:720px;width:270px;top:1350px;font-weight:700">2008</div>
+  <div class="abs m red" id="f1" style="left:90px;width:270px;top:1425px;font-size:60px">✗ فشل</div>
+  <div class="abs m red" id="f2" style="left:405px;width:270px;top:1425px;font-size:60px">✗ فشل</div>
+  <div class="abs m red" id="f3" style="left:720px;width:270px;top:1425px;font-size:60px">✗ فشل</div>
+  <div class="abs m" id="s5b" style="top:1530px">ثلاث مرات… والمال ينفد</div>
+</div>
+
+<!-- S6 success -->
+<div class="scene" id="s6">
+  <div class="abs m gold" id="s6a" style="top:330px">المحاولة الرابعة · سبتمبر 2008</div>
+  <div id="r6" class="rk"></div>
+  <div class="abs big green" id="s6b" style="top:640px;font-size:210px">نجحت!</div>
+  <div class="card" id="s6card" style="top:1030px;background:rgba(61,255,143,.1);border-color:rgba(61,255,143,.4)">
+    <div class="s">وبعدها مباشرة: عقد ناسا</div>
+    <div class="big green ltr" id="n16" style="font-size:200px;margin-top:10px">$0B</div>
+  </div>
+</div>
+
+<!-- S7 lesson -->
+<div class="scene" id="s7">
+  <div class="abs big gold" id="q" style="top:300px;font-size:300px;line-height:1">“</div>
+  <div class="abs s cyan" id="s7a" style="top:620px;font-weight:700">الدرس</div>
+  <div class="abs h" id="s7b" style="top:720px;font-size:74px;white-space:nowrap">الفشل ليس عكس النجاح</div>
+  <div class="abs h gold" id="s7c" style="top:870px;font-size:92px;white-space:nowrap">بل هو جزء منه</div>
+  <svg id="ul" style="position:absolute;left:240px;top:1060px;width:600px;height:30px" viewBox="0 0 600 30"><path d="M10 20 Q150 0 300 15 T590 12" fill="none" stroke="#27e1c1" stroke-width="10" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/></svg>
+  <div class="abs s" id="s7d" style="top:1200px;font-size:42px">من لا يفشل… لم يجرّب شيئاً كبيراً بعد</div>
+</div>
+
+<!-- S8 CTA -->
+<div class="scene" id="s8">
+  <div class="abs h" id="s8a" style="top:600px">مَن قصة النجاح<br>القادمة؟</div>
+  <div class="abs m cyan" id="s8b" style="top:1000px">اكتب اسمها في التعليقات</div>
+  <div class="abs" style="top:1150px"><div class="cta" id="btn">تابع الحساب</div></div>
+</div>
+
+<div id="wipe"></div><div id="flash"></div>
+</div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+gsap.ticker.lagSmoothing(0);
+const D=40;
+function rocketSVG(w,h){return `<svg viewBox="0 0 100 240" width="${w}" height="${h}" style="overflow:visible"><path class="fl" d="M36 150 Q50 260 64 150 Z" fill="#ff9a3d"/><path class="fl" d="M43 150 Q50 215 57 150 Z" fill="#fff3b0"/><path d="M50 4 C78 40 80 95 72 145 L28 145 C20 95 22 40 50 4 Z" fill="#eef1ff"/><circle cx="50" cy="62" r="13" fill="#27e1c1" stroke="#0b0820" stroke-width="4"/><path d="M28 108 L4 162 L28 148 Z M72 108 L96 162 L72 148 Z" fill="#ff4d5e"/><rect x="38" y="145" width="24" height="10" rx="3" fill="#7c5cff"/></svg>`}
+function place(id,w,h,x,y){const e=document.getElementById(id);e.innerHTML=rocketSVG(w,h);Object.assign(e.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'})}
+place('r1',260,624,410,260);
+place('r4',150,360,465,1380); // sits below SpaceX text? hidden until needed
+place('r5a',110,264,125,1060);place('r5b',110,264,440,1060);place('r5c',110,264,755,1060);
+place('r6',260,624,410,1000);
+
+gsap.set(['#s2','#s3','#s4','#s5','#s6','#s7','#s8'],{autoAlpha:0});
+// ambient
+gsap.to('#b1',{x:300,y:500,duration:D,ease:'sine.inOut'});
+gsap.to('#b2',{x:-300,y:-500,duration:D,ease:'sine.inOut'});
+gsap.to('#b3',{x:-250,y:700,duration:D,ease:'sine.inOut'});
+gsap.to('#grid',{backgroundPosition:'0px 540px',duration:D,ease:'none'});
+gsap.to('.fl',{scaleY:1.25,duration:.1,yoyo:true,repeat:-1,ease:'none'});
+
+const tl=gsap.timeline({paused:true});
+tl.to('#pfill',{scaleX:1,duration:D,ease:'none'},0);
+// scene swap + wipe
+const B=[[4,'s1','s2'],[9,'s2','s3'],[14,'s3','s4'],[19,'s4','s5'],[27,'s5','s6'],[32,'s6','s7'],[37,'s7','s8']];
+B.forEach(([b,p,n])=>{
+  tl.fromTo('#wipe',{y:1920},{y:-1920,duration:.7,ease:'power2.inOut'},b-.35)
+    .set('#'+p,{autoAlpha:0},b).set('#'+n,{autoAlpha:1},b);
+});
+function cnt(sel,from,to,t,d,fmt){const el=document.querySelector(sel);const o={v:from};el.textContent=fmt(from);tl.to(o,{v:to,duration:d,ease:'power2.out',onUpdate(){el.textContent=fmt(o.v)}},t)}
+const pop=(sel,t,d=.6)=>tl.from(sel,{scale:.3,opacity:0,duration:d,ease:'back.out(1.8)'},t);
+const up=(sel,t,d=.7)=>tl.from(sel,{y:60,opacity:0,duration:d,ease:'power3.out'},t);
+
+// S1 0-4
+tl.from('#r1',{y:700,duration:1.4,ease:'power3.out'},0)
+  .to('#r1 .fl',{opacity:1,duration:.1},0)
+  .to('#r1',{y:-20,duration:1.4,yoyo:true,repeat:1,ease:'sine.inOut'},1.4)
+  .from('#s1a',{scale:1.6,opacity:0,duration:.6,ease:'power4.out'},.5)
+  .from('#s1b',{scale:1.6,opacity:0,duration:.6,ease:'power4.out'},1.3)
+  .from('#s1c',{y:40,opacity:0,duration:.6,ease:'power3.out'},2.3);
+// S2 4-9
+cnt('#yr1',1900,1971,4.15,1.3,v=>Math.round(v));
+up('#s2a',4.7);
+tl.from('#s2card',{y:200,opacity:0,duration:.8,ease:'back.out(1.4)'},5.4);
+up('#s2b',5.8,.5);up('#s2c',6.3,.5);
+cnt('#n500',0,500,6.8,1.5,v=>'$'+Math.round(v));
+tl.to('#n500',{scale:1.12,duration:.25,yoyo:true,repeat:1},8.3);
+// S3 9-14
+cnt('#yr2',1990,1999,9.15,1,v=>Math.round(v));
+up('#s3a',9.7);
+tl.from('#bar3',{height:0,duration:0,},9.7).to('#bar3',{height:360,duration:2.2,ease:'power3.out'},10.1);
+cnt('#n307',0,307,10.2,2,v=>'$'+Math.round(v)+'M');
+up('#s3b',12.4);
+tl.to('#n307',{scale:1.1,duration:.25,yoyo:true,repeat:1},12.2);
+// S4 14-19
+cnt('#yr3',1999,2002,14.15,.9,v=>Math.round(v));
+up('#s4a',14.7);
+cnt('#n15',0,1.5,15.1,1.6,v=>'$'+v.toFixed(1)+'B');
+tl.to('#n15',{scale:1.1,duration:.25,yoyo:true,repeat:1},16.7)
+  .to(['#s4a','#n15'],{opacity:0,y:-60,duration:.4,ease:'power2.in'},17.1)
+  .from('#s4b',{y:60,opacity:0,duration:.6,ease:'power3.out'},17.4)
+  .from('#s4c',{scale:.2,opacity:0,duration:.7,ease:'back.out(2)'},17.9);
+tl.set('#r4',{autoAlpha:0},0);
+// S5 19-27
+up('#s5a',19.2);
+tl.from('#ground',{scaleX:0,duration:.6,ease:'power2.out'},19.3);
+const R=['#r5a','#r5b','#r5c'],X=['#x1','#x2','#x3'],F=['#f1','#f2','#f3'],cx=[180,495,810];
+R.forEach((r,i)=>{
+  const t=19.9+i*2.0;
+  tl.from(r,{y:300,opacity:0,duration:.5,ease:'power2.out'},t-.5)
+    .to(r+' .fl',{opacity:1,duration:.05},t)
+    .to(r,{y:-520,duration:.9,ease:'power2.in'},t)
+    .set(r,{opacity:0},t+.9);
+  const burstTop=1060-520+130;
+  [['#ff4d5e',260],['#ffc83d',160]].forEach(([c,sz],k)=>{});
+  tl.set(X[i],{left:cx[i]-150,top:burstTop-150,width:300,height:300,background:'radial-gradient(circle,#fff 0%,#ffc83d 25%,#ff4d5e 55%,transparent 72%)'},t+.9)
+    .fromTo(X[i],{scale:.1,opacity:1},{scale:2.2,opacity:0,duration:.8,ease:'power2.out'},t+.9)
+    .fromTo('#m'+(i+1),{scale:2,opacity:0},{scale:1,opacity:.9,duration:.4,ease:'back.out(2)'},t+1)
+    .from(F[i],{scale:0,opacity:0,duration:.4,ease:'back.out(3)'},t+1)
+    .fromTo('#flash',{opacity:0,background:'#ff4d5e'},{opacity:.35,duration:.08,yoyo:true,repeat:1},t+.9)
+    .to('#stage',{x:12,duration:.05,yoyo:true,repeat:5},t+.9).set('#stage',{x:0},t+1.2);
+});
+up('#s5b',25.6);
+// S6 27-32
+up('#s6a',27.2);
+tl.set('#r6 .fl',{opacity:1},27.3)
+  .fromTo('#r6',{y:0},{y:-1600,duration:1.6,ease:'power2.in'},27.5)
+  .fromTo('#flash',{opacity:0,background:'#3dff8f'},{opacity:.3,duration:.15,yoyo:true,repeat:1},29.0);
+pop('#s6b',29.1,.7);
+tl.from('#s6card',{y:200,opacity:0,duration:.7,ease:'back.out(1.5)'},30.0);
+cnt('#n16',0,1.6,30.3,1.3,v=>'$'+v.toFixed(1)+'B');
+// S7 32-37
+pop('#q',32.2,.6);
+up('#s7a',32.7,.4);
+tl.from('#s7b',{x:120,opacity:0,duration:.7,ease:'power3.out'},33.2)
+  .from('#s7c',{x:-120,opacity:0,duration:.7,ease:'power3.out'},34.0)
+  .to('#ul path',{strokeDashoffset:0,duration:.8,ease:'power2.inOut'},34.6);
+up('#s7d',35.6);
+// S8 37-40
+up('#s8a',37.15,.6);up('#s8b',37.8,.5);
+tl.from('#btn',{scale:0,duration:.6,ease:'elastic.out(1,.55)'},38.2)
+  .to('#btn',{scale:1.08,duration:.35,yoyo:true,repeat:3,ease:'sine.inOut'},38.9);
+
+window.DURATION=D;
+window.seek=t=>{tl.time(t);gsap.globalTimeline.time(t)};
+</script></body></html>
