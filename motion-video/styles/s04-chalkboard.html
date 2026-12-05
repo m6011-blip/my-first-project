@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/playpen-sans-arabic/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/playpen-sans-arabic/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/caveat/index.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2a3d36;font-family:'Playpen Sans Arabic','Noto Kufi Arabic',sans-serif;color:#f6f6ef}
+canvas#bd{position:absolute;left:0;top:0}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+.ch{filter:url(#chalk)}
+.wood{position:absolute;background:linear-gradient(#9a6a3c,#6f4524);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.hand{font-family:'Caveat',cursive;direction:ltr}
+.y{color:#ffe27a}.p{color:#ff9eb5}.b{color:#8fd3ff}.g{color:#a8f0b0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -1.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+</defs></svg>
+<canvas id="bd"></canvas>
+<!-- ghost equations -->
+<div class="abs hand" style="left:70px;top:1010px;font-size:70px;opacity:.13;transform:rotate(-6deg)">Δv = vₑ · ln( m₀ / m₁ )</div>
+<div class="abs hand" style="left:600px;top:1180px;font-size:80px;opacity:.12;transform:rotate(5deg)">F = m · a</div>
+<div class="abs hand" style="left:90px;top:1330px;font-size:64px;opacity:.1">3 × ✗ = ?</div>
+<div class="wood" style="left:0;top:0;width:1080px;height:46px"></div><div class="wood" style="left:0;top:0;width:46px;height:1920px"></div><div class="wood" style="right:0;top:0;width:46px;height:1920px"></div><div class="wood" style="left:0;top:1840px;width:1080px;height:80px"></div>
+<div id="cw" class="abs ch" style="left:0;top:0;width:1080px;height:1840px">
+<div class="row y" style="top:100px;font-size:46px;font-weight:600" data-t="tag"></div>
+<svg class="abs" style="left:300px;top:168px" width="480" height="20"><path d="M4 12 Q120 2 240 11 T476 9" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="row" style="top:215px;font-size:122px;font-weight:800;line-height:1.2" data-t="h1" data-fit="900"></div>
+<div class="row y" style="top:365px;font-size:122px;font-weight:800;line-height:1.2" data-t="h2" data-fit="900"></div>
+<svg class="abs" style="left:130px;top:520px" width="820" height="30"><path d="M6 20 Q200 4 410 18 T814 14" fill="none" stroke="#ffe27a" stroke-width="6" stroke-linecap="round"/><path d="M60 28 Q300 14 520 26" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>
+<div id="art" class="abs" style="left:0;top:0"></div>
+<div class="abs b" style="left:90px;top:1120px;font-size:150px;line-height:1;font-weight:800;direction:ltr" data-t="stat" data-fit="460"></div>
+<div class="abs" style="left:90px;top:1290px;width:460px;font-size:38px;font-weight:600;line-height:1.4" data-t="statL"></div>
+<div class="row" style="top:1450px;font-size:48px;font-weight:600"><span data-t="cap" data-fit="900"></span></div>
+</div>
+<!-- chalk tray -->
+<div class="abs" style="left:0;top:1780px;width:1080px;height:64px;background:linear-gradient(#b07a46,#7a4d28);box-shadow:0 -4px 0 rgba(0,0,0,.25)"></div>
+<div class="abs" style="left:120px;top:1752px;width:96px;height:30px;background:#f6f6ef;border-radius:6px"></div>
+<div class="abs" style="left:240px;top:1760px;width:70px;height:22px;background:#ffe27a;border-radius:5px"></div>
+<div class="abs" style="left:790px;top:1735px;width:190px;height:48px;background:#3b3b3b;border-top:16px solid #c0392b;border-radius:4px"></div>
+<script src="kit.js"></script>
+<script>
+tex($('#bd'),{base:'#2a3d36',blotch:[[255,255,255,.05],[0,0,0,.09]],fibers:900,fiberCols:['255,255,255','200,220,210'],specks:5000,speckCol:'255,255,255',seed:5,nb:90});
+// chalk-style art: rocket outline with hatch, doodles
+const W=300,H=650,L=640,Tp=640;
+let art=`<div class="abs" style="left:${L}px;top:${Tp}px">${rocketLine('#f6f6ef',8,W,H)}</div>`;
+let s=`<svg class="abs" style="left:0;top:0" width="1080" height="1000" viewBox="0 0 1080 1000">`;
+const sx=W/120,sy=H/260,X=v=>L+v*sx,Y=v=>Tp+v*sy;
+// hatch fins (pink) and stripe (yellow), window (blue)
+const fin=(pts)=>`<polygon points="${pts}" fill="none" stroke="#ff9eb5" stroke-width="5"/>`;
+const hatch=(x0,y0,x1,y1,n,c)=>{let h='';for(let i=0;i<n;i++){const t=i/(n-1);h+=`<path d="M${x0+(x1-x0)*t} ${y0} l-26 30" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`}return h};
+s+=hatch(X(14),Y(160),X(32),Y(160),5,'#ff9eb5')+hatch(X(88),Y(160),X(106),Y(160),5,'#ff9eb5');
+s+=`<circle cx="${X(60)}" cy="${Y(86)}" r="${15*sx}" fill="none" stroke="#8fd3ff" stroke-width="10"/><path d="M${X(52)} ${Y(80)} q8 -10 18 -4" stroke="#8fd3ff" stroke-width="4" fill="none"/>`;
+s+=`<path d="M${X(30)} ${Y(118)} Q${X(60)} ${Y(124)} ${X(90)} ${Y(118)} L${X(90)} ${Y(134)} Q${X(60)} ${Y(140)} ${X(30)} ${Y(134)} Z" fill="none" stroke="#ffe27a" stroke-width="7"/>`;
+// flame zigzag
+s+=`<path d="M${X(44)} ${Y(194)} l${12} 50 l10 -26 l8 34 l8 -34 l10 26 l12 -50" fill="none" stroke="#ffe27a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+// speed lines
+[[0.1,220],[0.25,300],[0.9,240],[1.05,330]].forEach(([k,y])=>{s+=`<path d="M${X(k*120)} ${Tp+y*sy*.6} v70" stroke="#f6f6ef" stroke-width="5" stroke-linecap="round" opacity=".8"/>`});
+// stars
+const star=(cx,cy,r,c)=>`<polygon points="${starPts(5,r,r*.45,null,cx,cy)}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`;
+s+=star(900,700,42,'#ffe27a')+star(980,880,26,'#f6f6ef')+star(560,700,22,'#ff9eb5')+star(870,1000,30,'#8fd3ff');
+// circle around stat + arrow to rocket
+s+=`<ellipse cx="290" cy="1195" rx="250" ry="105" fill="none" stroke="#8fd3ff" stroke-width="5" stroke-dasharray="6 0" transform="rotate(-3 290 1195)"/>`;
+s+=`<path d="M520 1180 C600 1180 640 1100 690 1010" fill="none" stroke="#8fd3ff" stroke-width="5" stroke-linecap="round"/><path d="M690 1010 l-8 36 M690 1010 l-34 14" stroke="#8fd3ff" stroke-width="5" stroke-linecap="round"/>`;
+// name box (pink, hand-drawn rounded rect)
+s+=`<path d="M110 780 Q108 700 200 698 L560 692 Q640 694 640 770 Q640 846 560 850 L190 856 Q110 858 110 780 Z" fill="none" stroke="#ff9eb5" stroke-width="6" stroke-linejoin="round"/>`;
+s+=`</svg>`;
+$('#art').innerHTML=art+s+`<div class="abs p" style="left:110px;top:708px;width:530px;text-align:center;font-size:84px;font-weight:800;line-height:1.5">${T.name}</div>`;
+finish();
+</script></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-arabic/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-arabic/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/share-tech-mono/index.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:'IBM Plex Sans Arabic','Noto Kufi Arabic',sans-serif;
+ background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(5,25,70,.55) 100%),
+ linear-gradient(rgba(255,255,255,.22) 2px,transparent 2px) 0 0/180px 180px,linear-gradient(90deg,rgba(255,255,255,.22) 2px,transparent 2px) 0 0/180px 180px,
+ linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/36px 36px,#1c4f9d}
+.abs{position:absolute}.mono{font-family:'Share Tech Mono',monospace;direction:ltr}
+.frame{position:absolute;left:46px;top:46px;right:46px;bottom:46px;border:3px solid #fff}
+.box{position:absolute;border:3px solid #fff;background:rgba(14,52,120,.55)}
+.corner{position:absolute;width:26px;height:26px;border:3px solid #fff}
+#h1{font-size:128px;font-weight:700;line-height:1.1}
+#h2{font-size:128px;font-weight:700;line-height:1.1;border-bottom:4px dashed #fff;display:inline-block}
+.cell{position:absolute;border:3px solid #fff;padding:10px 18px;font-size:34px;line-height:1.35;background:rgba(14,52,120,.55)}
+.lbl{position:absolute;font-size:30px;letter-spacing:1px}
+</style></head><body>
+<div class="frame"></div>
+<div class="abs mono" style="left:70px;top:62px;font-size:24px;opacity:.8">A · B · C · D · E · F</div>
+<div class="abs mono" style="right:70px;top:62px;font-size:24px;opacity:.8">SHEET 01/01</div>
+<div class="box" style="left:80px;top:130px;width:920px;height:480px"><span class="corner" style="left:-3px;top:-3px;border-right:0;border-bottom:0"></span><span class="corner" style="right:-3px;top:-3px;border-left:0;border-bottom:0"></span><span class="corner" style="left:-3px;bottom:-3px;border-right:0;border-top:0"></span><span class="corner" style="right:-3px;bottom:-3px;border-left:0;border-top:0"></span></div>
+<div class="abs mono" style="left:110px;top:150px;font-size:28px;opacity:.9;direction:rtl;font-family:'IBM Plex Sans Arabic'" data-t="tag"></div>
+<div class="abs" style="left:80px;top:215px;width:920px;text-align:center"><div id="h1" data-t="h1" data-fit="860"></div><div id="h2" data-t="h2" data-fit="820"></div></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" id="dim"></svg>
+<div id="rk" class="abs"></div>
+<div class="abs mono" style="left:130px;top:1040px;font-size:96px;line-height:1;direction:ltr" data-t="stat"></div>
+<div class="lbl" style="left:130px;top:1150px;width:250px;text-align:left;direction:rtl;line-height:1.35" data-t="statL"></div>
+<div class="abs" style="right:90px;top:760px;width:290px;text-align:center"><div style="border:3px solid #fff;border-radius:50%;width:250px;height:250px;margin:auto;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;line-height:1.2;padding:0 26px;background:rgba(14,52,120,.55)" data-t="name"></div></div>
+<div class="cell" style="left:80px;top:1400px;width:560px;height:120px;font-weight:500;display:flex;align-items:center"><span data-t="cap" data-fit="520"></span></div>
+<div class="cell mono" style="left:640px;top:1400px;width:190px;height:120px;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;direction:ltr">REV A<br>2008</div>
+<div class="cell mono" style="left:830px;top:1400px;width:170px;height:120px;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;direction:ltr">SCALE<br>1:70</div>
+<script src="kit.js"></script>
+<script>
+const cx=540,ty=640,H=700,W=H*120/260;
+E(`<div class="abs" style="left:${cx-W/2}px;top:${ty}px">${rocketLine('#fff',3.2,W,H)}</div>`);
+// hatch on fins + window circle detail
+const sx=W/120,sy=H/260,X=v=>cx-W/2+v*sx,Y=v=>ty+v*sy;
+let s='';
+// centre axis (dash-dot)
+s+=`<path d="M${cx} ${ty-60} V${ty+H+80}" stroke="#fff" stroke-width="1.6" stroke-dasharray="40 8 6 8" opacity=".85"/>`;
+// width dimension
+const dy=ty+H+55;s+=`<path d="M${X(8)} ${dy} H${X(112)} M${X(8)} ${dy-14} v28 M${X(112)} ${dy-14} v28" stroke="#fff" stroke-width="2.4"/><path d="M${X(8)} ${dy} l16 -8 v16z M${X(112)} ${dy} l-16 -8 v16z" fill="#fff"/><text x="${cx}" y="${dy+42}" fill="#fff" font-family="Share Tech Mono" font-size="30" text-anchor="middle">Ø 3.7 m</text>`;
+// height dimension (left)
+const dx=X(0)-90;s+=`<path d="M${dx} ${Y(8)} V${Y(192)} M${dx-14} ${Y(8)} h28 M${dx-14} ${Y(192)} h28" stroke="#fff" stroke-width="2.4"/><path d="M${dx} ${Y(8)} l-8 16 h16z M${dx} ${Y(192)} l-8 -16 h16z" fill="#fff"/><text transform="translate(${dx-18} ${(Y(8)+Y(192))/2}) rotate(-90)" fill="#fff" font-family="Share Tech Mono" font-size="30" text-anchor="middle">70 m</text>`;
+// extension lines
+s+=`<path d="M${X(34)} ${Y(8)} H${dx+20} M${X(34)} ${Y(192)} H${dx+20}" stroke="#fff" stroke-width="1.4" stroke-dasharray="10 8" opacity=".7"/>`;
+// leader to stat (nozzle) and to name (window)
+s+=`<path d="M${X(60)} ${Y(192)} L${X(60)} ${Y(210)} L430 1010 L130 1000" fill="none" stroke="#fff" stroke-width="2"/><circle cx="${X(60)}" cy="${Y(192)}" r="7" fill="#fff"/>`;
+s+=`<path d="M${X(70)} ${Y(86)} L800 ${Y(86)} L800 900" fill="none" stroke="#fff" stroke-width="2"/><circle cx="${X(70)}" cy="${Y(86)}" r="7" fill="#fff"/>`;
+// detail bubble: window magnified
+s+=`<circle cx="830" cy="1180" r="110" fill="rgba(14,52,120,.7)" stroke="#fff" stroke-width="3"/><circle cx="830" cy="1180" r="62" fill="none" stroke="#fff" stroke-width="3"/><circle cx="830" cy="1180" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><path d="M830 1050 v260 M700 1180 h260" stroke="#fff" stroke-width="1.4" stroke-dasharray="30 6 4 6"/><text x="830" y="1330" fill="#fff" font-family="Share Tech Mono" font-size="26" text-anchor="middle">DETAIL A</text>`;
+s+=`<path d="M${X(75)} ${Y(96)} L745 1115" stroke="#fff" stroke-width="1.6" stroke-dasharray="8 6"/>`;
+$('#dim').innerHTML=s;
+finish();
+</script></body></html>

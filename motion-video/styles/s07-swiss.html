@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/cairo/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cairo/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cairo/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f1efe8;color:#111;font-family:'Cairo','Noto Kufi Arabic',sans-serif}
+.abs{position:absolute}
+.grid{position:absolute;left:60px;top:0;width:961px;height:1920px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 80px)}
+.rule{position:absolute;left:60px;width:960px;background:#111}
+.lat{font-family:'Inter',sans-serif;direction:ltr}
+.hd{position:absolute;top:130px;font-size:36px;font-weight:700}
+</style></head><body>
+<div class="grid"></div>
+<div class="hd lat" style="left:60px">01</div>
+<div class="hd" style="left:0;width:1080px;text-align:center" data-t="name"></div>
+<div class="hd" style="right:60px" data-t="tag"></div>
+<div class="rule" style="top:190px;height:6px"></div>
+<div class="abs" style="left:60px;top:215px;width:960px;text-align:right">
+  <div style="font-size:216px;font-weight:900;line-height:1.02;letter-spacing:-2px" data-t="h1" data-fit="960"></div>
+  <div style="font-size:216px;font-weight:900;line-height:1.02;letter-spacing:-2px;color:#e3150f" data-t="h2" data-fit="960"></div>
+</div>
+<svg class="abs" style="left:60px;top:740px" width="960" height="560" viewBox="0 0 960 560">
+  <circle cx="320" cy="290" r="260" fill="#e3150f"/>
+  <g transform="translate(560 90)">
+    <polygon points="0,0 130,0 65,-110" fill="#111" transform="translate(0 40)"/>
+    <rect x="0" y="40" width="130" height="330" fill="#111"/>
+    <circle cx="65" cy="150" r="32" fill="#f1efe8"/>
+    <polygon points="0,260 0,390 -80,390" fill="#e3150f" transform="translate(0 0)"/>
+    <polygon points="130,260 130,390 210,390" fill="#e3150f"/>
+    <rect x="45" y="372" width="40" height="120" fill="#e3150f"/>
+    <rect x="58" y="500" width="14" height="60" fill="#111"/>
+  </g>
+  <rect x="30" y="500" width="110" height="14" fill="#111"/><rect x="30" y="524" width="70" height="14" fill="#111"/>
+  <path d="M800 20 l60 0 l0 60" fill="none" stroke="#111" stroke-width="10"/><path d="M800 80 L860 20" stroke="#111" stroke-width="10"/>
+</svg>
+<div class="abs lat" style="left:44px;top:1280px;font-size:210px;font-weight:800;letter-spacing:-9px;line-height:1" data-t="stat" data-fit="700"></div>
+<div class="abs" style="left:790px;top:1320px;width:230px;border-top:8px solid #111;padding-top:14px;font-size:34px;font-weight:600;line-height:1.35" data-t="statL"></div>
+<div class="rule" style="top:1520px;height:6px"></div>
+<div class="abs" style="left:60px;top:1540px;width:960px;text-align:right;font-size:44px;font-weight:700" data-t="cap" data-fit="960"></div>
+<script src="kit.js"></script>
+<script>grain({opacity:.12});finish();</script></body></html>

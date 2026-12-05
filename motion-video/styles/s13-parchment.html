@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/aref-ruqaa/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/scheherazade-new/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/scheherazade-new/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/im-fell-english/400.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e7d2a1;color:#3b2314;font-family:'Scheherazade New','Noto Naskh Arabic',serif}
+canvas#paper{position:absolute;left:0;top:0}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+#burn{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 52%,rgba(120,70,20,.35) 78%,rgba(50,25,5,.85) 100%)}
+.fold{position:absolute;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(80,45,10,.22) 48%,rgba(255,245,215,.35) 52%,rgba(255,255,255,0))}
+.fell{font-family:'IM Fell English',serif;direction:ltr}
+.ink{font-family:'Aref Ruqaa','Scheherazade New',serif;font-weight:700}
+</style></head><body>
+<canvas id="paper"></canvas>
+<div class="fold" style="left:355px;top:0;width:24px;height:1920px"></div><div class="fold" style="left:705px;top:0;width:24px;height:1920px"></div>
+<div class="fold" style="left:0;top:950px;width:1080px;height:24px;transform:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(80,45,10,.22) 48%,rgba(255,245,215,.35) 52%,rgba(255,255,255,0))"></div>
+<div id="burn"></div>
+<div class="row ink" style="top:130px;font-size:44px" data-t="tag"></div>
+<div class="row ink" style="top:200px;font-size:172px;line-height:1.2" data-t="h1" data-fit="860"></div>
+<div class="row ink" style="top:380px;font-size:172px;line-height:1.2;color:#8a2a14" data-t="h2" data-fit="860"></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" id="map"></svg>
+<div class="abs fell" style="left:455px;top:1275px;font-size:100px;line-height:1" data-t="stat" data-fit="330"></div>
+<div class="abs" style="left:455px;top:1378px;width:330px;font-size:34px;font-weight:700;line-height:1.3;direction:rtl;text-align:left" data-t="statL"></div>
+<div class="abs ink" style="left:105px;top:1013px;width:200px;text-align:center;font-size:40px;color:#f6e7c6;line-height:1.2" data-t="name" data-fit="150"></div>
+<div class="row ink" style="top:1495px;font-size:52px"><span data-t="cap" data-fit="820"></span></div>
+<script src="kit.js"></script>
+<script>
+tex($('#paper'),{base:'#e7d2a1',blotch:[[150,100,40,.11],[255,240,200,.14]],fiberCols:['120,80,30','255,240,200'],fibers:2800,specks:7000,speckCol:'90,55,15',seed:17,nb:90});
+grain({opacity:.16});
+const INK='#3b2314';
+let s=`<defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g filter="url(#wob)">`;
+// banner flourish under headline
+s+=`<path d="M200 620 Q540 590 880 620" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M300 636 Q540 616 780 636" stroke="${INK}" stroke-width="2.4" fill="none"/><polygon points="${octagram(540,616,22)}" fill="#8a2a14" stroke="${INK}" stroke-width="3"/>`;
+// route
+const route='M150 1400 C 260 1400 330 1330 400 1260 C 470 1190 520 1170 580 1100 C 650 1020 720 980 780 900 C 830 850 860 810 885 790';
+s+=`<path d="${route}" fill="none" stroke="${INK}" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>`;
+// markers
+const pts=[[150,1400,'1971'],[400,1260,'1995'],[580,1100,'2002'],[780,900,'2008']];
+pts.forEach(([x,y,t],i)=>{s+=`<circle cx="${x}" cy="${y}" r="16" fill="#e7d2a1" stroke="${INK}" stroke-width="6"/><circle cx="${x}" cy="${y}" r="5" fill="#8a2a14"/><text x="${x+(i==0?0:34)}" y="${y+(i==0?58:-18)}" font-family="IM Fell English" font-size="40" fill="${INK}" ${i==0?'text-anchor="middle"':''}>${t}</text>`});
+// compass rose
+s+=`<g transform="translate(900 1370)"><circle r="112" fill="none" stroke="${INK}" stroke-width="4"/><circle r="96" fill="none" stroke="${INK}" stroke-width="1.6"/><polygon points="${starPts(8,108,30,null)}" fill="#e7d2a1" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><polygon points="0,-108 14,0 0,12 -14,0" fill="#8a2a14" stroke="${INK}" stroke-width="2"/><text y="-124" text-anchor="middle" font-family="IM Fell English" font-size="38" fill="${INK}">N</text></g>`;
+// wax seal for the name
+s+=`<g transform="translate(205 1060)"><polygon points="${starPts(18,112,98,mul(5))}" fill="#a6301a" stroke="#6e1c0e" stroke-width="4" stroke-linejoin="round"/><circle r="84" fill="none" stroke="#6e1c0e" stroke-width="3" opacity=".7"/></g>`;
+// sepia engraved rocket at route end
+s+=`<g transform="translate(885 790) rotate(32)"><g transform="translate(-72 -190)">${rocket({body:'#efdcae',fin:'#c98a4a',win:'#8a6a3a',stripe:'#a6301a',noz:'#8a6a3a',fl1:'#c98a4a',fl2:'#a6301a',stroke:INK,sw:5,w:150,h:325,hl:false})}</g></g>`;
+// waves
+[[90,1620],[360,1650],[640,1615],[860,1660]].forEach(([x,y])=>{s+=`<path d="M${x} ${y} q20 -22 40 0 t40 0 t40 0" fill="none" stroke="${INK}" stroke-width="3.4" opacity=".7"/>`});
+s+='</g>';
+$('#map').innerHTML=s;
+finish();
+</script></body></html>

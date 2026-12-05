@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/baloo-bhaijaan-2/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#232a6b;font-family:'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif;font-weight:800;}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+.paper{color:#fff7e6;text-shadow:0 3px 0 #eadfc9,0 6px 0 #d9ccb0,0 9px 0 #cbbd9f,0 20px 18px rgba(10,10,50,.5)}
+.paper2{color:#ffe29a;text-shadow:0 3px 0 #f0c76c,0 6px 0 #dcae4e,0 9px 0 #c79a3c,0 20px 18px rgba(10,10,50,.5)}
+#sc{position:absolute;left:0;top:0}
+</style></head><body>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div class="row paper" style="top:140px;font-size:44px;" data-t="tag"></div>
+<div class="row paper" style="top:215px;font-size:176px;line-height:1.15" data-t="h1" data-fit="900"></div>
+<div class="row paper2" style="top:400px;font-size:176px;line-height:1.15" data-t="h2" data-fit="900"></div>
+<div class="abs" style="left:70px;top:1115px;width:320px;text-align:center;font-size:86px;color:#3a2a6b;direction:ltr" data-t="stat" data-fit="236"></div>
+<div class="abs" style="left:100px;top:1225px;width:260px;text-align:center;font-size:27px;color:#3a2a6b;line-height:1.3" data-t="statL"></div>
+<div class="abs paper" style="left:755px;top:1148px;width:220px;text-align:center;font-size:46px;line-height:1.1" data-t="name"></div>
+<div class="abs" style="left:60px;top:1502px;width:960px;text-align:center;font-size:46px;color:#2a2470;transform:rotate(-1.5deg)" data-t="cap" data-fit="880"></div>
+<script src="kit.js"></script>
+<script>
+const r=mul(5);
+let s=`<defs><filter id="ps" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-12" stdDeviation="10" flood-color="#0a0a3a" flood-opacity=".5"/></filter><filter id="pd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0a0a3a" flood-opacity=".42"/></filter></defs><rect width="1080" height="1920" fill="#232a6b"/>`;
+for(let i=0;i<46;i++){const x=r()*1080,y=60+r()*900,z=5+r()*10;s+=`<path filter="url(#pd)" d="M${x} ${y-z}L${x+z*.3} ${y-z*.3}L${x+z} ${y}L${x+z*.3} ${y+z*.3}L${x} ${y+z}L${x-z*.3} ${y+z*.3}L${x-z} ${y}L${x-z*.3} ${y-z*.3}Z" fill="#fff4d6"/>`}
+s+=`<g filter="url(#pd)"><circle cx="870" cy="800" r="170" fill="#ffe7a3"/></g><g filter="url(#pd)"><circle cx="870" cy="800" r="130" fill="#ffd57a"/></g><g filter="url(#pd)"><circle cx="870" cy="800" r="86" fill="#ffc15a"/></g><g filter="url(#pd)"><circle cx="905" cy="770" r="26" fill="#f7b04a"/><circle cx="835" cy="835" r="16" fill="#f7b04a"/></g>`;
+const hill=(y0,a1,f1,p1,a2,f2,p2,col)=>{let d=`M-20 1960 L-20 ${y0}`;for(let x=-20;x<=1100;x+=20)d+=` L${x} ${(y0+a1*Math.sin(x*f1+p1)+a2*Math.sin(x*f2+p2)).toFixed(1)}`;return `<path filter="url(#ps)" d="${d} L1100 1960Z" fill="${col}"/>`};
+s+=hill(1010,40,.006,0,16,.019,1,'#343a8f')+hill(1100,48,.005,2,18,.021,0,'#4c4aa6')+hill(1190,52,.0048,4,16,.02,2,'#7556b8')+hill(1280,52,.0052,1,18,.018,3,'#d9628f')+hill(1380,48,.006,3,14,.022,1,'#ff8e72')+hill(1490,44,.0055,5,14,.02,2,'#ffc27a');
+// smoke puffs (stacked paper circles)
+[[470,1330,70],[560,1360,86],[650,1335,72],[400,1380,52],[720,1385,56],[540,1300,60]].forEach(([x,y,rad],i)=>{s+=`<g filter="url(#pd)"><circle cx="${x}" cy="${y}" r="${rad}" fill="${i%2?'#fff7e6':'#ffe9d2'}"/></g>`});
+// flame layers
+s+=`<g filter="url(#pd)"><path d="M470 1170 Q540 1380 610 1170Z" fill="#ff7a3d"/></g><g filter="url(#pd)"><path d="M493 1170 Q540 1320 587 1170Z" fill="#ffb347"/></g><g filter="url(#pd)"><path d="M512 1170 Q540 1260 568 1170Z" fill="#fff0b3"/></g>`;
+// rocket: layered paper
+s+=`<g filter="url(#pd)" transform="translate(375 640) scale(2.75)">${rocket({stroke:null,body:'#fff7e6',fin:'#ff6f91',win:'#4cc9c0',stripe:'#ff6f91',noz:'#7556b8',flame:false,hl:false})}</g>`;
+s+=`<g filter="url(#pd)"><circle cx="540" cy="877" r="50" fill="#ffd98a"/></g><g filter="url(#pd)"><circle cx="540" cy="877" r="36" fill="#4cc9c0"/></g><g filter="url(#pd)"><circle cx="528" cy="866" r="10" fill="#bff3ee"/></g>`;
+// stat badge, name ribbon, caption strip
+s+=`<g filter="url(#pd)"><circle cx="230" cy="1190" r="160" fill="#fff7e6"/></g><g filter="url(#pd)"><circle cx="230" cy="1190" r="138" fill="#ffd98a"/></g><g filter="url(#pd)"><circle cx="230" cy="1190" r="118" fill="#fff7e6"/></g>`;
+s+=`<g filter="url(#pd)"><path d="M725 1130 h290 l-34 54 l34 54 h-290 l34 -54 z" fill="#ff6f91"/></g>`;
+s+=`<g filter="url(#pd)"><path d="M50 1486 L1030 1470 L1034 1580 L46 1598 Z" fill="#fff7e6"/></g>`;
+$('#sc').innerHTML=s;
+grain({opacity:.16});
+finish();
+</script></body></html>

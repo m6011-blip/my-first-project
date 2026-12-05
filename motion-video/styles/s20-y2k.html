@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/lalezar/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/bungee/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cairo/900.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e9c9ff;font-family:'Cairo','Noto Kufi Arabic',sans-serif;color:#2a1260}
+.abs{position:absolute}
+#sc{position:absolute;left:0;top:0}
+.die{filter:drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 8px 0 #fff) drop-shadow(0 -8px 0 #fff) drop-shadow(6px 6px 0 #fff) drop-shadow(-6px -6px 0 #fff) drop-shadow(6px -6px 0 #fff) drop-shadow(-6px 6px 0 #fff) drop-shadow(0 14px 14px rgba(70,20,140,.35))}
+</style></head><body>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+<linearGradient id="bgG" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffd0ee"/><stop offset=".35" stop-color="#c8b4ff"/><stop offset=".68" stop-color="#a9ecff"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".32" stop-color="#cfd8f0"/><stop offset=".5" stop-color="#6d78b4"/><stop offset=".53" stop-color="#e8f0ff"/><stop offset=".8" stop-color="#b8c6f0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="pinkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ac8"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
+<radialGradient id="orb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#bff1ff" stop-opacity=".8"/><stop offset="1" stop-color="#7aa8ff" stop-opacity=".55"/></radialGradient>
+<filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#4a1c9a" flood-opacity=".35"/></filter>
+<pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="#fff" stroke-width="2.4" opacity=".5"/></pattern>
+</defs>
+<rect width="1080" height="1920" fill="url(#bgG)"/><rect width="1080" height="1920" fill="url(#grid)"/>
+<g id="deco"></g>
+<!-- headline (SVG text so the white sticker outline stays round) -->
+<g filter="url(#ds)" transform="rotate(-4 540 320)">
+  <text id="h1" data-t="h1" data-fit="900" x="540" y="330" text-anchor="middle" style="font-family:'Lalezar','Noto Kufi Arabic';font-size:208px;paint-order:stroke fill;stroke:#fff;stroke-width:46px;stroke-linejoin:round;fill:url(#chrome)"></text>
+  <text id="h2" data-t="h2" data-fit="900" x="540" y="535" text-anchor="middle" style="font-family:'Lalezar','Noto Kufi Arabic';font-size:208px;paint-order:stroke fill;stroke:#fff;stroke-width:46px;stroke-linejoin:round;fill:#ff3d9a"></text>
+</g>
+<g id="stk"></g>
+</svg>
+<div class="abs" style="left:300px;top:104px;width:480px;text-align:center;font-size:40px;font-weight:900;color:#fff;background:#2a1260;border-radius:40px;padding:2px 20px 8px;border:6px solid #fff;box-shadow:0 8px 0 rgba(70,20,140,.35)" data-t="tag"></div>
+<div class="abs" style="left:90px;top:1000px;width:420px;text-align:center;font-family:'Bungee',cursive;font-size:128px;line-height:1;color:#fff;direction:ltr;white-space:nowrap;-webkit-text-stroke:0;text-shadow:5px 6px 0 #7a1c9a,-3px -3px 0 #7a1c9a,3px -3px 0 #7a1c9a,-3px 3px 0 #7a1c9a;transform:rotate(-8deg)" data-t="stat" data-fit="360"></div>
+<div class="abs" style="left:100px;top:1130px;width:400px;text-align:center;font-size:36px;font-weight:900;color:#fff;transform:rotate(-8deg);text-shadow:0 3px 0 #7a1c9a;line-height:1.1" data-t="statL" data-fit="360"></div>
+<div class="abs" style="left:610px;top:1360px;width:380px;height:112px;border-radius:56px;background:#c8ff3d;border:7px solid #fff;box-shadow:0 10px 0 rgba(70,20,140,.35);transform:rotate(5deg);text-align:center"><div style="font-size:70px;font-weight:900;line-height:1.35;color:#2a1260;white-space:nowrap" data-t="name" data-fit="320"></div></div>
+<div class="abs" style="left:70px;top:1590px;width:940px;height:160px;background:rgba(255,255,255,.62);border:5px dashed #7a1c9a;border-radius:20px;transform:rotate(-1.5deg);box-shadow:0 10px 0 rgba(70,20,140,.2)"></div>
+<div class="abs" style="left:70px;top:1622px;width:940px;text-align:center;font-size:62px;font-weight:900;line-height:1.3;color:#2a1260;transform:rotate(-1.5deg);white-space:nowrap" data-t="cap" data-fit="880"></div>
+<script src="kit.js"></script>
+<script>
+const r=mul(20);
+const spark=(x,y,z,c='#fff',o=1)=>`<path d="M${x} ${y-z} C${x+z*.12} ${y-z*.12} ${x+z*.12} ${y-z*.12} ${x+z} ${y} C${x+z*.12} ${y+z*.12} ${x+z*.12} ${y+z*.12} ${x} ${y+z} C${x-z*.12} ${y+z*.12} ${x-z*.12} ${y+z*.12} ${x-z} ${y} C${x-z*.12} ${y-z*.12} ${x-z*.12} ${y-z*.12} ${x} ${y-z}Z" fill="${c}" opacity="${o}"/>`;
+let d='';
+// big blurred orbs
+d+=`<circle cx="90" cy="760" r="210" fill="#ff9bd8" opacity=".35"/><circle cx="1000" cy="1100" r="260" fill="#8fe8ff" opacity=".4"/>`;
+// bubbles
+[[960,700,70],[120,1380,56],[880,1700,48],[210,720,34]].forEach(([x,y,z])=>{d+=`<circle cx="${x}" cy="${y}" r="${z}" fill="url(#orb)" stroke="#fff" stroke-width="4"/><ellipse cx="${x-z*.3}" cy="${y-z*.4}" rx="${z*.28}" ry="${z*.16}" fill="#fff" opacity=".9" transform="rotate(-30 ${x-z*.3} ${y-z*.4})"/>`});
+// sparkles
+[[160,620,34],[930,640,26],[70,1130,24],[1010,1370,34],[520,1560,0],[860,860,22],[300,1500,22],[980,1830,26]].forEach(([x,y,z])=>{if(z)d+=spark(x,y,z,'#fff',.95)});
+// chrome star
+d+=`<g transform="translate(900 1220) rotate(14)"><polygon points="${starPts(5,66,28,null)}" fill="url(#chrome)" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></g>`;
+// checker strip
+for(let i=0;i<14;i++)d+=`<rect x="${i*80-20}" y="1810" width="40" height="40" fill="#2a1260" opacity=".9"/><rect x="${i*80+20}" y="1850" width="40" height="40" fill="#2a1260" opacity=".9"/>`;
+$('#deco').innerHTML=d;
+// stickers: starburst (stat) + rocket
+const burst=`<g filter="url(#ds)"><polygon points="${starPts(16,260,214,null,300,1080)}" fill="url(#pinkG)" stroke="#fff" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/><polygon points="${starPts(16,260,214,null,300,1080)}" fill="url(#pinkG)"/></g>`;
+$('#stk').innerHTML=burst;
+const rk=E(`<div class="abs die" style="left:540px;top:640px;transform:rotate(18deg)">${rocket({body:'#f3f6ff',fin:'#ff3d9a',win:'#2fd6ff',stripe:'#8a5bff',noz:'#6d78b4',fl1:'#fff06a',fl2:'#ff8a3d',stroke:'#2a1260',sw:6,w:300,h:650,hl:true})}</div>`);
+finish();
+</script></body></html>

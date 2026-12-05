@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/changa/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/changa/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/archivo-black/index.css">
+<style>
+:root{--pink:#ff4fa8;--blue:#1f6fd1;--yel:#ffd400;--paper:#f4efe3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);color:var(--blue);font-family:'Changa','Noto Kufi Arabic',sans-serif}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+canvas#paper{position:absolute;left:0;top:0}
+.mx{mix-blend-mode:multiply}
+.lat{font-family:'Archivo Black','Changa',sans-serif;direction:ltr}
+.tag{display:inline-block;border:5px solid var(--blue);padding:4px 36px 8px;font-size:40px;font-weight:700;transform:rotate(-2deg);mix-blend-mode:multiply;color:var(--blue)}
+#h1{font-size:190px;font-weight:800;line-height:1.05;color:var(--blue);text-shadow:9px 8px 0 var(--pink)}
+#h2{font-size:190px;font-weight:800;line-height:1.05;color:var(--pink);text-shadow:9px 8px 0 var(--blue)}
+.dots{position:absolute;background-image:radial-gradient(var(--pink) 32%,transparent 34%);background-size:24px 24px;-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mix-blend-mode:multiply}
+.badge{position:absolute;width:290px;height:290px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);mix-blend-mode:multiply}
+.badge span{color:var(--blue);font-weight:800;font-size:56px;line-height:1.2;padding:0 20px}
+#statL{color:var(--pink);font-weight:700;font-size:40px}
+#cap{font-size:52px;font-weight:700;text-decoration:underline wavy var(--pink);text-decoration-thickness:5px;text-underline-offset:16px;mix-blend-mode:multiply}
+</style></head><body>
+<canvas id="paper"></canvas>
+<div class="abs mx" style="left:200px;top:600px;width:680px;height:680px;border-radius:50%;background:var(--yel)"></div>
+<div class="dots" style="left:0;top:640px;width:330px;height:520px"></div>
+<div class="dots" style="left:620px;top:560px;width:460px;height:420px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%)"></div>
+<div class="row" style="top:140px"><span class="tag" data-t="tag"></span></div>
+<div class="row" id="h1" style="top:245px;mix-blend-mode:multiply" data-t="h1" data-fit="900"></div>
+<div class="row" id="h2" style="top:440px;mix-blend-mode:multiply" data-t="h2" data-fit="900"></div>
+<div id="rk" class="abs"></div>
+<div class="abs lat mx" style="left:50px;top:1265px;font-size:200px;line-height:1;color:var(--blue);text-shadow:8px 7px 0 var(--pink)" data-t="stat" data-fit="660"></div>
+<div class="abs mx" id="statL" style="left:60px;top:1475px;width:700px;text-align:left;direction:rtl;background:var(--paper);padding:0 8px" data-t="statL"></div>
+<div class="badge" style="left:740px;top:1190px"><span data-t="name"></span></div>
+<div class="row" style="top:1540px"><span id="cap" data-t="cap" data-fit="940"></span></div>
+<script src="kit.js"></script>
+<script>
+tex($('#paper'),{base:'#f4efe3',blotch:[[160,120,80,.03],[255,255,255,.08]],fiberCols:['120,90,60','255,255,255'],fibers:2200,seed:21});
+const W=290,H=629,PINK='#ff4fa8',BLUE='#1f6fd1';
+const place=(html,l,t,extra='')=>E(`<div class="abs ${extra}" style="left:${l}px;top:${t}px">${html}</div>`);
+const L=330,Tt=660;
+place(rocket({body:PINK,fin:PINK,win:'#f4efe3',stripe:'#f4efe3',noz:PINK,fl1:'#ffd400',fl2:PINK,stroke:null,hl:false,w:W,h:H}),L,Tt,'mx');
+place(rocketLine(BLUE,5,W,H,'transform:translate(13px,10px)'),L,Tt,'mx');
+// blue halftone shading, clipped to rocket silhouette via gradient-luminance
+const shade=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 120 260"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e8e8e8"/><stop offset="1" stop-color="#222"/></linearGradient></defs><path d="${BODY}" fill="url(#g)"/><path d="M34 142 L8 204 L36 188 Z M86 142 L112 204 L84 188 Z" fill="#555"/></svg>`;
+halftone(shade,W,H,{cell:11,ink:BLUE,angle:30,k:.7}).then(c=>{c.className='abs mx';c.style.cssText=`left:${L}px;top:${Tt}px;position:absolute;mix-blend-mode:multiply`;document.body.appendChild(c);finish([])});
+grain({opacity:.22});
+</script></body></html>

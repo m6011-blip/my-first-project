@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/lalezar/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/anton/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cairo/900.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e8dcc3;font-family:'Cairo','Noto Kufi Arabic',sans-serif;color:#141210}
+canvas#paper{position:absolute;left:0;top:0}
+.abs{position:absolute}
+#sc{position:absolute;left:0;top:0}
+.lz{font-family:'Lalezar','Noto Kufi Arabic',sans-serif;font-weight:400;white-space:nowrap}
+.an{font-family:'Anton',sans-serif;direction:ltr;font-weight:400;white-space:nowrap}
+</style></head><body>
+<canvas id="paper"></canvas>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<!-- headline blocks, rotated -->
+<div class="abs" style="left:-40px;top:150px;width:1160px;transform:rotate(-5deg);transform-origin:50% 50%">
+  <div style="width:1000px;height:215px;background:#141210;margin-right:0;position:relative;left:70px;box-shadow:12px 12px 0 #d8281f"><div class="lz abs" style="right:36px;top:-8px;font-size:212px;line-height:1.2;color:#e8dcc3" data-t="h1"></div></div>
+  <div style="width:1000px;height:215px;background:#d8281f;position:relative;left:100px;top:34px"><div class="lz abs" style="right:36px;top:-8px;font-size:212px;line-height:1.2;color:#141210" data-t="h2"></div></div>
+</div>
+<div class="abs" style="left:68px;top:96px;font-size:36px;font-weight:900;letter-spacing:1px;transform:rotate(-5deg);transform-origin:left top;background:#141210;color:#e8dcc3;padding:4px 22px 8px" data-t="tag"></div>
+<!-- vertical stat -->
+<div class="abs an" style="left:70px;top:1000px;font-size:250px;line-height:.9;transform:rotate(-90deg);transform-origin:left top;margin-top:540px;color:#141210" data-t="stat"></div>
+<div class="abs" style="left:70px;top:1560px;width:300px;height:8px;background:#141210"></div>
+<div class="abs" style="left:68px;top:1582px;width:320px;font-size:38px;font-weight:900;line-height:1.25" data-t="statL"></div>
+<!-- name tag -->
+<div class="abs" style="left:690px;top:1470px;width:330px;height:112px;background:#d8281f;transform:rotate(3deg);box-shadow:8px 8px 0 #141210"><div class="lz abs" style="left:0;top:2px;width:330px;text-align:center;font-size:84px;line-height:1.35;color:#e8dcc3" data-t="name"></div></div>
+<!-- caption band -->
+<div class="abs" style="left:0;top:1690px;width:1080px;height:150px;background:#141210;transform:skewY(-2deg);transform-origin:left"></div>
+<div class="abs lz" style="left:60px;top:1706px;width:960px;text-align:right;font-size:70px;line-height:1.4;color:#e8dcc3;transform:skewY(-2deg);transform-origin:left"><span data-t="cap" data-fit="900"></span></div>
+<script src="kit.js"></script>
+<script>
+tex($('#paper'),{base:'#e8dcc3',blotch:[[150,110,60,.07],[255,248,230,.10]],fiberCols:['90,60,30','255,250,235'],fibers:1800,specks:5000,speckCol:'70,45,20',seed:19,nb:60});
+const R='#d8281f',K='#141210',C='#e8dcc3';
+let s=`<defs><pattern id="ht" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="11" cy="11" r="5.2" fill="${K}"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="hm"><rect width="1080" height="1920" fill="url(#fade)"/></mask></defs>`;
+// halftone triangle bottom-right
+s+=`<polygon points="1080,760 1080,1500 340,1500" fill="url(#ht)" mask="url(#hm)" opacity=".85"/>`;
+// big red circle
+s+=`<circle cx="700" cy="930" r="330" fill="${R}"/><circle cx="700" cy="930" r="330" fill="none" stroke="${K}" stroke-width="10"/>`;
+// diagonal black beams
+s+=`<polygon points="0,1330 1080,980 1080,1040 0,1396" fill="${K}"/><polygon points="0,1416 1080,1066 1080,1086 0,1436" fill="${K}"/>`;
+// triangle + measure lines
+s+=`<polygon points="120,1180 300,1180 210,1010" fill="none" stroke="${K}" stroke-width="12" stroke-linejoin="miter"/><circle cx="210" cy="1128" r="26" fill="${R}" stroke="${K}" stroke-width="8"/>`;
+s+=`<path d="M420 680 L990 680" stroke="${K}" stroke-width="6"/><path d="M420 668 V692 M990 668 V692 M705 668 V692" stroke="${K}" stroke-width="6"/>`;
+// rocket (black silhouette with cream+red details) pointing up-right across the circle
+s+=`<g transform="translate(610 1190) rotate(38)"><g transform="translate(-130 -520)">${rocket({body:K,fin:R,win:C,stripe:C,noz:K,stroke:null,flame:false,w:260,h:563,hl:false})}</g></g>`;
+// flame as red wedge
+s+=`<g transform="translate(610 1190) rotate(38)"><polygon points="-52,0 52,0 0,170" fill="${R}"/><polygon points="-26,0 26,0 0,100" fill="${C}"/></g>`;
+// small accents
+s+=`<circle cx="960" cy="560" r="22" fill="${K}"/><rect x="520" y="1250" width="160" height="22" fill="${R}" transform="rotate(-20 600 1260)"/>`;
+$('#sc').innerHTML=s;
+grain({opacity:.22,seed:13});
+finish();
+</script></body></html>

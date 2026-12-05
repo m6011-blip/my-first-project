@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/300.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/700.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f8efe2;color:#1d2a5a;font-family:'Alexandria','Noto Kufi Arabic',sans-serif}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+#sc{position:absolute;left:0;top:0}
+</style></head><body>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div class="row" style="top:150px;font-size:36px;font-weight:300;letter-spacing:3px" data-t="tag"></div>
+<div class="row" style="top:230px;font-size:150px;font-weight:300;line-height:1.25" data-t="h1" data-fit="880"></div>
+<div class="row" style="top:410px;font-size:150px;font-weight:700;line-height:1.25" data-t="h2" data-fit="880"></div>
+<div class="abs" style="left:760px;top:722px;width:240px;text-align:center;font-size:46px;font-weight:700;line-height:1.25;color:#fff" data-t="name"></div>
+<div class="abs" style="left:560px;top:1228px;width:460px;direction:ltr;font-size:120px;font-weight:700;line-height:1.1" data-t="stat" data-fit="440"></div>
+<div class="abs" style="left:560px;top:1380px;width:460px;font-size:32px;font-weight:300;line-height:1.4" data-t="statL"></div>
+<div class="row" style="top:1500px;font-size:40px;font-weight:300"><span data-t="cap" data-fit="880"></span></div>
+<script src="kit.js"></script>
+<script>
+const INK='#1d2a5a',COR='#ff7a59';
+let s='';
+// coral fills (deliberately offset from the line work)
+s+=`<circle cx="885" cy="790" r="128" fill="${COR}"/><circle cx="870" cy="778" r="128" fill="none" stroke="${INK}" stroke-width="6"/>`;
+// one continuous line
+const path='M70 1470 C 250 1470 340 1320 270 1230 C 200 1140 90 1200 150 1300 C 210 1400 420 1390 520 1270 C 620 1150 520 1020 450 1080 C 380 1140 470 1260 570 1210 C 690 1150 690 1030 620 960';
+s+=`<path d="${path}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+// rocket line art at the end of the line (nozzle at 620,960)
+const rw=170,rh=368,nx=rw*60/120,ny=rh*192/260;
+s+=`<g transform="translate(620 960) rotate(30)"><g transform="translate(${-nx} ${-ny})"><circle cx="${rw*60/120+9}" cy="${rh*86/260+8}" r="${rw*15/120}" fill="${COR}"/>${rocketLine(INK,7,rw,rh)}</g></g>`;
+// sparkles, plus signs, dots
+const plus=(x,y,z)=>`<path d="M${x-z} ${y}H${x+z}M${x} ${y-z}V${y+z}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+s+=plus(130,740,22)+plus(330,700,14)+plus(960,1100,18)+plus(120,1060,12);
+s+=`<circle cx="260" cy="860" r="8" fill="${COR}"/><circle cx="1000" cy="990" r="8" fill="${COR}"/><circle cx="420" cy="780" r="5" fill="${INK}"/>`;
+s+=`<path d="M560 1340 q40 -26 80 0 t80 0 t80 0 t80 0" fill="none" stroke="${COR}" stroke-width="7" stroke-linecap="round"/>`;
+// rough tiny stars (line only)
+const star=(x,y,r)=>`<polygon points="${starPts(5,r,r*.45,null,x,y)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+s+=star(760,980,30)+star(210,580,0)+star(980,620,22);
+$('#sc').innerHTML=s;
+finish();
+</script></body></html>

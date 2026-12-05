@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/baloo-bhaijaan-2/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/baloo-bhaijaan-2/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif;background:radial-gradient(ellipse at 50% 38%,#ffe9dc 0%,#ffd3bd 55%,#f6b9a6 100%)}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+.sph{position:absolute;border-radius:50%}
+.cloud{position:absolute;filter:drop-shadow(0 22px 22px rgba(170,80,60,.28))}
+.cloud i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0%,#fff4ee 55%,#ffe0d4 100%)}
+.pill{position:absolute;border-radius:90px;text-align:center}
+</style></head><body>
+<div class="abs" id="shadow" style="left:300px;top:1330px;width:480px;height:90px;border-radius:50%;background:rgba(150,60,40,.35);filter:blur(22px)"></div>
+<div class="row" style="top:140px;font-size:46px;font-weight:700;color:#b55a44" data-t="tag"></div>
+<div class="row" id="h1" style="top:205px;font-size:180px;font-weight:800;line-height:1.1" data-t="h1" data-fit="900"></div>
+<div class="row" id="h2" style="top:395px;font-size:180px;font-weight:800;line-height:1.1" data-t="h2" data-fit="900"></div>
+<div class="cloud" style="left:30px;top:760px;width:300px;height:150px"><i style="left:0;top:60px;width:150px;height:90px"></i><i style="left:60px;top:10px;width:130px;height:130px"></i><i style="left:140px;top:44px;width:160px;height:100px"></i></div>
+<div class="cloud" style="left:760px;top:1010px;width:300px;height:150px"><i style="left:0;top:60px;width:140px;height:90px"></i><i style="left:50px;top:12px;width:140px;height:130px"></i><i style="left:150px;top:50px;width:150px;height:96px"></i></div>
+<div class="sph" style="left:80px;top:1020px;width:150px;height:150px;background:radial-gradient(circle at 32% 26%,#ffd0e0,#ff7da8 55%,#d94a7a);box-shadow:0 24px 26px rgba(150,40,70,.35)"></div>
+<div class="sph" style="left:880px;top:700px;width:110px;height:110px;background:radial-gradient(circle at 32% 26%,#d7f5ff,#6cc8f0 55%,#2f8dc2);box-shadow:0 20px 22px rgba(30,90,130,.3)"></div>
+<div class="sph" style="left:150px;top:1330px;width:90px;height:90px;background:radial-gradient(circle at 32% 26%,#fff3b0,#ffc83d 55%,#e08e0b);box-shadow:0 16px 18px rgba(160,100,10,.3)"></div>
+<div id="rk" class="abs" style="left:370px;top:680px;filter:drop-shadow(0 24px 22px rgba(120,50,30,.35))"></div>
+<div class="pill" style="left:70px;top:1210px;width:410px;height:200px;background:linear-gradient(#ffd66b,#ffa62b);box-shadow:0 14px 0 #d9781a,0 30px 30px rgba(120,50,20,.35),inset 0 8px 8px rgba(255,255,255,.65)">
+  <div style="font-size:112px;font-weight:800;line-height:1.05;margin-top:10px;color:#fff;text-shadow:0 4px 0 #d9781a,0 8px 8px rgba(120,50,20,.4);direction:ltr" data-t="stat" data-fit="350"></div>
+  <div style="font-size:30px;font-weight:700;color:#7a3a05;margin-top:-4px" data-t="statL"></div></div>
+<div class="pill" style="left:640px;top:1250px;width:370px;height:120px;background:linear-gradient(#7bb8ff,#3f7be0);box-shadow:0 12px 0 #2a56a8,0 26px 26px rgba(20,50,120,.35),inset 0 8px 8px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center"><span style="font-size:60px;font-weight:800;color:#fff;text-shadow:0 4px 0 #2a56a8" data-t="name" data-fit="320"></span></div>
+<div class="pill" style="left:80px;top:1470px;width:920px;height:100px;background:#fff8f3;border-radius:50px;box-shadow:0 10px 0 #efc9bb,0 24px 26px rgba(150,70,50,.3);display:flex;align-items:center;justify-content:center"><span style="font-size:46px;font-weight:700;color:#b55a44" data-t="cap" data-fit="860"></span></div>
+<script src="kit.js"></script>
+<script>
+// extruded 3D lettering
+const ext=(light,dark,n=16)=>{let a=[];for(let i=1;i<=n;i++){const t=i/n;const c=`rgb(${Math.round(light[0]*(1-t)+dark[0]*t)},${Math.round(light[1]*(1-t)+dark[1]*t)},${Math.round(light[2]*(1-t)+dark[2]*t)})`;a.push(`${i*.7}px ${i}px 0 ${c}`)}a.push(`${n}px ${n+16}px 30px rgba(120,50,30,.45)`);return a.join(',')};
+$('#h1').style.cssText+=`color:#fff;text-shadow:${ext([255,150,120],[205,80,60])}`;
+$('#h2').style.cssText+=`color:#fff4b0;text-shadow:${ext([255,190,70],[200,110,20])}`;
+// glossy 3D rocket
+const id='r3';
+const R=`<svg viewBox="0 0 120 260" width="340" height="737" style="overflow:visible"><defs>
+<linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eef0fa"/><stop offset="1" stop-color="#a9b1d4"/></linearGradient>
+<linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#d63a52"/></linearGradient>
+<linearGradient id="${id}f2" x1="0" x2="1"><stop offset="0" stop-color="#e84c63"/><stop offset="1" stop-color="#a82040"/></linearGradient>
+<radialGradient id="${id}w" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#8af0f7"/><stop offset=".55" stop-color="#2b8fb5"/><stop offset="1" stop-color="#103f5e"/></radialGradient>
+<linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="#f4f6ff"/><stop offset=".5" stop-color="#9aa3c8"/><stop offset="1" stop-color="#e9ecfa"/></linearGradient>
+<radialGradient id="${id}fl" cx=".5" cy=".15" r=".95"><stop offset="0" stop-color="#fff7b8"/><stop offset=".45" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff5a2e"/></radialGradient>
+<linearGradient id="${id}ao" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="rgba(70,80,140,0)"/><stop offset="1" stop-color="rgba(70,80,140,.32)"/></linearGradient>
+<clipPath id="${id}c"><path d="${BODY}"/></clipPath></defs>
+<path d="M40 194 Q60 285 80 194Z" fill="url(#${id}fl)"/><path d="M50 196 Q60 250 70 196Z" fill="#fff6c8" opacity=".9"/>
+<path d="M36 138 Q6 176 10 208 L38 190Z" fill="url(#${id}f2)"/><path d="M84 138 Q114 176 110 208 L82 190Z" fill="url(#${id}f2)"/>
+<path d="${BODY}" fill="url(#${id}b)"/>
+<g clip-path="url(#${id}c)"><rect x="0" y="0" width="120" height="58" fill="url(#${id}f)"/><rect x="0" y="116" width="120" height="20" fill="url(#${id}f)"/><rect x="0" y="0" width="120" height="260" fill="url(#${id}ao)"/></g>
+<path d="M44 40 C36 80 36 120 40 160" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>
+<circle cx="60" cy="86" r="19" fill="url(#${id}m)"/><circle cx="60" cy="86" r="14" fill="url(#${id}w)"/><ellipse cx="54" cy="79" rx="6" ry="4" fill="#fff" opacity=".8" transform="rotate(-30 54 79)"/>
+<rect x="42" y="178" width="36" height="15" rx="5" fill="url(#${id}m)"/></svg>`;
+$('#rk').innerHTML=R;
+finish();
+</script></body></html>

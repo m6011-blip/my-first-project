@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-arabic/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-arabic/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-arabic/700.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d1620;font-family:'IBM Plex Sans Arabic','Noto Kufi Arabic',sans-serif;color:#fff}
+.abs{position:absolute}
+#bg{position:absolute;left:0;top:0}
+.bub{position:absolute;border-radius:44px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.in{background:#1c2b3a}.out{background:linear-gradient(160deg,#3d7bd9,#2b5fb8)}
+.tm{position:absolute;font-size:28px;color:rgba(255,255,255,.5);direction:ltr}
+</style></head><body>
+<svg id="bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<!-- status bar -->
+<div class="abs" style="left:56px;top:30px;font-size:38px;font-weight:600;direction:ltr">9:41</div>
+<svg class="abs" style="left:790px;top:36px" width="240" height="40" viewBox="0 0 240 40"><g fill="#fff"><rect x="0" y="26" width="8" height="10" rx="2"/><rect x="14" y="19" width="8" height="17" rx="2"/><rect x="28" y="11" width="8" height="25" rx="2"/><rect x="42" y="3" width="8" height="33" rx="2"/></g><path d="M78 16 q22 -20 44 0 M88 24 q12 -11 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="32" r="4" fill="#fff"/><rect x="150" y="6" width="70" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="155" y="11" width="50" height="20" rx="5" fill="#fff"/><rect x="223" y="15" width="5" height="12" rx="2" fill="#fff"/></svg>
+<!-- header -->
+<div class="abs" style="left:0;top:96px;width:1080px;height:170px;background:#152230;box-shadow:0 4px 0 rgba(0,0,0,.35)"></div>
+<svg class="abs" style="left:60px;top:150px" width="60" height="64" viewBox="0 0 60 64"><g fill="#fff"><circle cx="30" cy="12" r="6"/><circle cx="30" cy="32" r="6"/><circle cx="30" cy="52" r="6"/></g></svg>
+<svg class="abs" style="left:150px;top:152px" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M46 46 L58 58" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="abs" id="av" style="left:858px;top:118px;width:126px;height:126px"></div>
+<div class="abs" style="left:300px;top:128px;width:540px;text-align:right;font-size:50px;font-weight:700;white-space:nowrap" data-t="tag" data-fit="540"></div>
+<div class="abs" style="left:300px;top:196px;width:540px;text-align:right;font-size:34px;color:#6fe0a0;font-weight:400">● ● ●</div>
+<!-- date chip -->
+<div class="abs" style="left:440px;top:300px;width:200px;height:62px;border-radius:31px;background:rgba(255,255,255,.1);text-align:center;font-size:36px;font-weight:600;line-height:62px;color:#c6d2e0;direction:ltr" data-t="year"></div>
+<!-- bubble 1 -->
+<div class="bub in" style="left:90px;top:400px;width:890px;height:370px;border-top-right-radius:10px"></div>
+<div class="abs" style="left:110px;top:420px;width:850px;text-align:right;font-size:100px;font-weight:700;line-height:1.3;white-space:nowrap" data-t="h1" data-fit="820"></div>
+<div class="abs" style="left:110px;top:555px;width:850px;text-align:right;font-size:100px;font-weight:700;line-height:1.3;color:#ffd166;white-space:nowrap" data-t="h2" data-fit="820"></div>
+<div class="tm" style="left:130px;top:705px">9:41</div>
+<!-- bubble 2 : link-preview card -->
+<div class="bub in" style="left:90px;top:810px;width:890px;height:300px;border-top-right-radius:10px;overflow:hidden">
+  <div class="abs" style="right:0;top:0;width:12px;height:100%;background:#ffd166"></div>
+  <div class="abs" id="thumb" style="left:0;top:0;width:300px;height:300px"></div>
+</div>
+<div class="abs" style="left:330px;top:860px;width:600px;text-align:right;font-size:76px;font-weight:700;line-height:1.2" data-t="name" data-fit="560"></div>
+<div class="abs" style="left:330px;top:968px;width:600px;text-align:right;font-size:40px;color:#8fa6bd;direction:rtl;font-weight:400" data-t="tag" data-fit="560"></div>
+<div class="abs" style="left:330px;top:1030px;width:420px;height:14px;border-radius:7px;background:rgba(255,255,255,.12);right:auto"></div>
+<div class="tm" style="left:130px;top:1060px;z-index:3">9:41</div>
+<!-- bubble 3 : outgoing reply -->
+<div class="bub out" style="left:100px;top:1150px;width:560px;height:290px;border-top-left-radius:10px"></div>
+<div class="abs" style="left:120px;top:1160px;width:520px;text-align:center;font-size:150px;font-weight:700;line-height:1.15;direction:ltr;white-space:nowrap" data-t="stat" data-fit="480"></div>
+<div class="abs" style="left:120px;top:1318px;width:520px;text-align:center;font-size:42px;font-weight:400;color:#dbe8ff" data-t="statL" data-fit="480"></div>
+<div class="tm" style="left:140px;top:1392px;color:rgba(255,255,255,.7)">9:42 ✓✓</div>
+<div class="abs" style="left:500px;top:1415px;width:150px;height:56px;border-radius:28px;background:#223447;border:3px solid #0d1620;direction:ltr"><svg class="abs" style="left:14px;top:9px" width="32" height="40" viewBox="0 0 32 40"><path d="M16 2 C26 12 30 22 24 32 C21 38 11 38 8 32 C3 24 8 16 12 12 C12 18 15 20 17 20 C18 14 14 8 16 2Z" fill="#ff8a3d"/></svg><div class="abs" style="left:56px;top:6px;font-size:34px;font-weight:600">12</div></div>
+<!-- bubble 4 : caption -->
+<div class="bub in" style="left:90px;top:1500px;width:890px;height:130px;border-top-right-radius:10px"></div>
+<div class="abs" style="left:110px;top:1522px;width:850px;text-align:right;font-size:62px;font-weight:600;white-space:nowrap" data-t="cap" data-fit="830"></div>
+<!-- typing -->
+<div class="bub in" style="left:700px;top:1665px;width:280px;height:92px;border-radius:46px;border-top-right-radius:10px"></div>
+<svg class="abs" style="left:750px;top:1690px" width="180" height="44" viewBox="0 0 180 44"><circle cx="30" cy="22" r="12" fill="#8fa6bd"/><circle cx="90" cy="22" r="12" fill="#6e87a2"/><circle cx="150" cy="22" r="12" fill="#4d6580"/></svg>
+<!-- input bar -->
+<div class="abs" style="left:0;top:1790px;width:1080px;height:130px;background:#152230"></div>
+<div class="abs" style="left:150px;top:1812px;width:780px;height:86px;border-radius:43px;background:#0d1620"></div>
+<svg class="abs" style="left:40px;top:1822px" width="70" height="66" viewBox="0 0 70 66"><rect x="22" y="2" width="26" height="40" rx="13" fill="#6e87a2"/><path d="M10 34 q25 38 50 0" fill="none" stroke="#6e87a2" stroke-width="5" stroke-linecap="round"/></svg>
+<svg class="abs" style="left:960px;top:1822px" width="70" height="66" viewBox="0 0 70 66"><circle cx="35" cy="33" r="28" fill="#3d7bd9"/><path d="M52 33 L22 20 L26 33 L22 46Z" fill="#fff" transform="rotate(180 35 33)"/></svg>
+<script src="kit.js"></script>
+<script>
+// doodle wallpaper
+let s=`<defs><pattern id="dd" width="260" height="260" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="3" opacity=".06" stroke-linecap="round" stroke-linejoin="round"><polygon points="${starPts(5,22,9,null,50,60)}"/><circle cx="180" cy="50" r="22"/><ellipse cx="180" cy="50" rx="40" ry="10" transform="rotate(-20 180 50)"/><path d="M40 190 q16 -26 32 0 t32 0"/><path d="M190 190 l0 -30 M175 175 l30 0"/><circle cx="120" cy="130" r="6"/></g></pattern></defs><rect width="1080" height="1920" fill="#0d1620"/><rect width="1080" height="1920" fill="url(#dd)"/>`;
+$('#bg').innerHTML=s;
+// avatar
+$('#av').innerHTML=`<svg width="126" height="126" viewBox="0 0 126 126"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e83e8c"/></linearGradient><clipPath id="ac"><circle cx="63" cy="63" r="63"/></clipPath></defs><circle cx="63" cy="63" r="63" fill="url(#ag)"/><g clip-path="url(#ac)"><g transform="translate(26 4) rotate(18 37 60)">${rocket({body:'#fff',fin:'#1c2b3a',win:'#1c2b3a',stripe:'#1c2b3a',noz:'#1c2b3a',stroke:null,flame:false,w:74,h:160,hl:false})}</g></g></svg>`;
+// thumbnail
+$('#thumb').innerHTML=`<svg width="300" height="300" viewBox="0 0 300 300"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2f6a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="300" height="300" fill="url(#tg)"/>${[[40,50],[240,40],[260,150],[60,140],[150,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".8"/>`).join('')}<g transform="translate(106 40) rotate(14 44 100)">${rocket({body:'#fff',fin:'#e8453c',win:'#1d2f6a',stripe:'#ffd166',noz:'#555',stroke:'#17130f',sw:4,w:88,h:190,hl:false})}</g></svg>`;
+finish();
+</script></body></html>

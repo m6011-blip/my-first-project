@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/amiri/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/amiri/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/markazi-text/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/abril-fatface/index.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e8e1cd;color:#161412;font-family:'Amiri','Noto Naskh Arabic',serif}
+canvas#paper{position:absolute;left:0;top:0}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+.rule{position:absolute;left:60px;width:960px;background:#161412}
+.mast{font-family:'Markazi Text','Amiri',serif;font-weight:700}
+.lat{font-family:'Abril Fatface',serif;direction:ltr}
+.col{position:absolute;overflow:hidden}.col i{display:block;height:7px;background:#2a2724;margin-bottom:12px;border-radius:2px;opacity:.85}
+</style></head><body>
+<canvas id="paper"></canvas>
+<div class="row" style="top:120px;font-size:30px;font-weight:700;letter-spacing:2px"><span data-t="tag"></span></div>
+<div class="rule" style="top:170px;height:3px"></div><div class="rule" style="top:178px;height:1px"></div>
+<div class="row mast" style="top:182px;font-size:150px;line-height:1.1">صحيفة النجاح</div>
+<div class="rule" style="top:352px;height:8px"></div><div class="rule" style="top:366px;height:2px"></div>
+<div class="abs" style="left:60px;top:392px;width:960px;text-align:right">
+  <div style="display:inline-block;background:#b3201a;color:#f6efdc;font-size:34px;font-weight:700;padding:0 18px 4px"><span data-t="name"></span></div>
+  <div class="mast" style="font-size:210px;line-height:.98;margin-top:6px" data-t="h1" data-fit="960"></div>
+  <div class="mast" style="font-size:210px;line-height:.98" data-t="h2" data-fit="960"></div>
+</div>
+<div class="rule" style="top:900px;height:3px"></div>
+<div class="abs" id="ph" style="left:60px;top:925px;width:540px;height:520px;border:4px solid #161412"></div>
+<div class="abs" style="left:60px;top:1452px;width:540px;font-size:28px;font-style:italic;line-height:1.3;border-top:2px solid #161412;padding-top:6px" data-t="statL"></div>
+<div class="abs" style="left:640px;top:925px;width:380px;border-top:6px solid #161412;border-bottom:3px solid #161412;padding:14px 0 6px;text-align:center">
+  <div class="lat" style="font-size:150px;line-height:1.05" data-t="stat" data-fit="360"></div>
+  <div style="font-size:30px;font-weight:700;margin-top:-4px">— ثمن الجرأة</div></div>
+<div class="col" id="c1" style="left:640px;top:1160px;width:380px;height:300px"></div>
+<div class="rule" style="top:1500px;height:3px"></div>
+<div class="row" style="top:1512px;font-size:50px;font-weight:700"><span data-t="cap" data-fit="940"></span></div>
+<script src="kit.js"></script>
+<script>
+tex($('#paper'),{base:'#e8e1cd',blotch:[[110,90,50,.05],[255,252,240,.07]],fibers:3200,speckCol:'50,40,30',seed:13});
+const r=mul(8);let ls='';for(let i=0;i<16;i++)ls+=`<i style="width:${i%7==6?60+r()*30:92+r()*8}%"></i>`;$('#c1').innerHTML=ls;
+const W=540,H=520;
+const photo=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2e2e"/><stop offset=".65" stop-color="#8c8c8c"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient><linearGradient id="bd" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d4d4d4"/><stop offset="1" stop-color="#555"/></linearGradient><radialGradient id="gl" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#aaa"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#sk)"/><circle cx="110" cy="120" r="62" fill="#fff"/>
+<g transform="translate(${W/2-122} 14) scale(2.22)"><path d="M42 194 Q60 275 78 194Z" fill="url(#gl)" stroke="#111" stroke-width="3"/><path d="M34 142 L8 204 L36 188Z M86 142 L112 204 L84 188Z" fill="#7a7a7a" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="${BODY}" fill="url(#bd)" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 118 Q60 124 90 118 L90 134 Q60 140 30 134Z" fill="#444" stroke="#111" stroke-width="2"/><circle cx="60" cy="86" r="15" fill="#2a2a2a" stroke="#111" stroke-width="3"/></g>
+<path d="M0 ${H-50} Q140 ${H-95} 270 ${H-62} T${W} ${H-70} V${H} H0Z" fill="#1a1a1a"/></svg>`;
+halftone(photo,W,H,{cell:9,ink:'#161412',angle:45,k:.74,bg:'#e8e1cd'}).then(c=>{c.style.cssText='position:absolute;left:0;top:0';$('#ph').appendChild(c);finish([])});
+grain({opacity:.16});
+</script></body></html>

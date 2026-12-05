@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/marhey/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/orbitron/900.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#12002b;font-family:'Marhey','Noto Kufi Arabic',sans-serif;color:#fff}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+#sc{position:absolute;left:0;top:0}
+.neon{text-shadow:0 0 6px #fff,0 0 18px #ff2e93,0 0 42px #ff2e93,0 0 90px #b5179e}
+.neonc{text-shadow:0 0 6px #fff,0 0 18px #2de2ff,0 0 42px #2de2ff,0 0 90px #1a6dff}
+.chrome{font-family:'Orbitron',sans-serif;font-weight:900;direction:ltr;background:linear-gradient(180deg,#fff 0%,#aee8ff 38%,#5a7bff 52%,#ffd1f4 54%,#fff 100%);-webkit-background-clip:text;color:transparent;-webkit-text-stroke:2px #ff2e93;filter:drop-shadow(0 0 14px rgba(255,46,147,.8))}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px);pointer-events:none}
+</style></head><body>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div class="row neon" style="top:150px;font-size:44px;font-weight:700;letter-spacing:1px" data-t="tag"></div>
+<div class="row neon" style="top:225px;font-size:170px;font-weight:700;line-height:1.15" data-t="h1" data-fit="900"></div>
+<div class="row neonc" style="top:405px;font-size:170px;font-weight:700;line-height:1.15" data-t="h2" data-fit="900"></div>
+<div class="row chrome" style="top:1195px;font-size:190px;line-height:1.1" data-t="stat" data-fit="760"></div>
+<div class="row neonc" style="top:1400px;font-size:40px;font-weight:700" data-t="statL"></div>
+<div class="abs neon" style="left:60px;top:1030px;font-size:54px;font-weight:700;border:4px solid #ff2e93;border-radius:12px;padding:0 26px 6px;box-shadow:0 0 18px #ff2e93,inset 0 0 18px #ff2e93;transform:rotate(-4deg)" data-t="name"></div>
+<div class="row neon" style="top:1480px;font-size:48px;font-weight:700"><span data-t="cap" data-fit="940"></span></div>
+<div class="scan"></div>
+<script src="kit.js"></script>
+<script>
+const r=mul(3);
+let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0028"/><stop offset=".45" stop-color="#2d0a5c"/><stop offset=".78" stop-color="#7a1fa2"/><stop offset="1" stop-color="#ff2e93"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".5" stop-color="#ff9f43"/><stop offset="1" stop-color="#ff2e93"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a4f"/><stop offset="1" stop-color="#0d0020"/></linearGradient>
+<clipPath id="above"><rect x="0" y="0" width="1080" height="1100"/></clipPath>
+<mask id="ms"><rect width="1080" height="1920" fill="#fff"/>${[[930,4],[962,7],[995,10],[1030,14],[1066,19]].map(([y,h])=>`<rect x="0" y="${y}" width="1080" height="${h}" fill="#000"/>`).join('')}</mask>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="1080" height="1100" fill="url(#sky)"/><rect y="1100" width="1080" height="820" fill="url(#floor)"/>`;
+for(let i=0;i<90;i++){const x=r()*1080,y=r()*820,z=r()<.2?2.6:1.4;s+=`<circle cx="${x}" cy="${y}" r="${z}" fill="#fff" opacity="${.4+r()*.6}"/>`}
+s+=`<g clip-path="url(#above)"><circle cx="540" cy="900" r="340" fill="url(#sun)" mask="url(#ms)"/></g>`;
+s+=`<polygon points="0,1100 0,1010 90,950 170,1020 260,930 350,1040 430,1100" fill="#1a0638" stroke="#ff2e93" stroke-width="3"/><polygon points="650,1100 740,1000 820,1060 910,940 990,1030 1080,980 1080,1100" fill="#1a0638" stroke="#ff2e93" stroke-width="3"/>`;
+let v='',h='';
+for(let i=-10;i<=10;i++)v+=`<line x1="540" y1="1100" x2="${540+i*190}" y2="1940"/>`;
+for(let k=0;k<17;k++){const y=1100+Math.pow(k/16,2.1)*840;h+=`<line x1="0" y1="${y}" x2="1080" y2="${y}"/>`}
+s+=`<g stroke="#ff2e93" stroke-width="7" opacity=".55" filter="url(#glow)">${v}${h}</g><g stroke="#ff8ae0" stroke-width="2.2">${v}${h}</g>`;
+s+=`<rect y="1096" width="1080" height="8" fill="#ff8ae0" filter="url(#glow)"/><rect y="1099" width="1080" height="3" fill="#fff"/>`;
+// neon rocket (glow copy + crisp line)
+const rk=(c,sw)=>rocketLine(c,sw,300,650);
+s+=`<g transform="translate(390 560) rotate(-10 150 325)"><g filter="url(#glow)" opacity=".9">${rk('#2de2ff',12).replace('<svg','<svg x="0" y="0"')}</g>${rk('#c8fbff',5).replace('<svg','<svg x="0" y="0"')}<g transform="scale(2.5)">
+<path d="M42 194 L50 232 L56 214 L60 246 L64 214 L70 232 L78 194" fill="none" stroke="#ff2e93" stroke-width="3" stroke-linejoin="round"/></g></g>`;
+$('#sc').innerHTML=s;
+finish();
+</script></body></html>

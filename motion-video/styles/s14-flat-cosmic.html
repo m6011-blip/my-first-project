@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101a40;color:#fff;font-family:'Alexandria','Noto Kufi Arabic',sans-serif}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+#sc{position:absolute;left:0;top:0}
+</style></head><body>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div class="abs" style="left:50%;top:140px;transform:translateX(-50%);border:3px solid #8fa0e8;color:#c9d3ff;border-radius:40px;padding:2px 34px 6px;font-size:36px;font-weight:600;white-space:nowrap" data-t="tag"></div>
+<div class="row" style="top:225px;font-size:150px;font-weight:800;line-height:1.2" data-t="h1" data-fit="900"></div>
+<div class="row" style="top:400px;font-size:150px;font-weight:800;line-height:1.2;color:#ffd166" data-t="h2" data-fit="900"></div>
+<div class="abs" style="left:60px;top:1240px;width:520px;height:190px;border-radius:95px;background:#ffd166;color:#101a40;text-align:center;box-shadow:0 10px 0 #e0a93a"><div style="font-size:104px;font-weight:800;line-height:1.1;padding-top:12px;direction:ltr" data-t="stat" data-fit="440"></div><div style="font-size:28px;font-weight:600;margin-top:-6px" data-t="statL"></div></div>
+<div class="abs" style="left:640px;top:1290px;width:380px;height:100px;border-radius:50px;border:4px solid #35c7c0;color:#35c7c0;text-align:center;display:flex;align-items:center;justify-content:center"><span style="font-size:50px;font-weight:800" data-t="name" data-fit="320"></span></div>
+<div class="row" style="top:1490px;font-size:44px;font-weight:600;color:#dfe6ff"><span data-t="cap" data-fit="900"></span></div>
+<script src="kit.js"></script>
+<script>
+const r=mul(12);
+let s=`<defs><clipPath id="pc"><circle cx="800" cy="1040" r="290"/></clipPath><clipPath id="lower"><rect x="0" y="1040" width="1080" height="500"/></clipPath><clipPath id="bodyc"><path d="${BODY}"/></clipPath></defs>`;
+for(let i=0;i<70;i++){const x=r()*1080,y=r()*1500,z=r();s+=z<.15?`<path d="M${x-9} ${y}H${x+9}M${x} ${y-9}V${y+9}" stroke="#9fb0ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`:`<circle cx="${x}" cy="${y}" r="${1.4+z*2.4}" fill="#cfd8ff" opacity="${.35+z*.5}"/>`}
+// orbit lines
+s+=`<ellipse cx="800" cy="1040" rx="500" ry="150" transform="rotate(-18 800 1040)" fill="none" stroke="#3c4a85" stroke-width="3" stroke-dasharray="14 14"/>`;
+// ring back, planet, ring front
+const ring=(sw)=>`<ellipse cx="800" cy="1040" rx="430" ry="104" transform="rotate(-18 800 1040)" fill="none" stroke="#ffd166" stroke-width="${sw}"/>`;
+s+=ring(26);
+s+=`<circle cx="800" cy="1040" r="290" fill="#ff7a59"/><g clip-path="url(#pc)"><rect x="400" y="860" width="800" height="70" fill="#f2674a" transform="rotate(-18 800 1040)"/><rect x="400" y="1010" width="800" height="110" fill="#ff9170" transform="rotate(-18 800 1040)"/><rect x="400" y="1180" width="800" height="60" fill="#f2674a" transform="rotate(-18 800 1040)"/><circle cx="930" cy="1180" r="46" fill="#e85b3d"/><circle cx="700" cy="1230" r="28" fill="#e85b3d"/><circle cx="960" cy="930" r="22" fill="#e85b3d"/><path d="M800 750 a290 290 0 0 1 0 580 a190 290 0 0 0 0 -580z" fill="rgba(16,26,64,.18)"/></g>`;
+s+=`<g clip-path="url(#lower)">${ring(26)}</g>`;
+// moon
+s+=`<circle cx="190" cy="820" r="74" fill="#cfd8ff"/><circle cx="170" cy="800" r="16" fill="#b5c0f2"/><circle cx="215" cy="850" r="11" fill="#b5c0f2"/><circle cx="210" cy="790" r="8" fill="#b5c0f2"/>`;
+// rocket (flat, two-tone), tilted
+const flame=`<path d="M42 194 L60 262 L78 194Z" fill="#ff7a59"/><path d="M47 194 L60 244 L73 194Z" fill="#ffb347"/><path d="M53 194 L60 224 L67 194Z" fill="#ffd166"/>`;
+s+=`<g transform="translate(470 760) rotate(26 150 330) scale(2.5)"><svg viewBox="0 0 120 260" width="120" height="260" style="overflow:visible">${flame}
+<path d="M34 142 L8 204 L36 188Z" fill="#ff7a59"/><path d="M86 142 L112 204 L84 188Z" fill="#e85b3d"/><path d="${BODY}" fill="#f1f5ff"/>
+<g clip-path="url(#bodyc)"><rect x="60" y="0" width="60" height="260" fill="#c9d4f2"/><rect x="0" y="116" width="120" height="18" fill="#ff7a59"/><rect x="60" y="116" width="60" height="18" fill="#e85b3d"/></g>
+<circle cx="60" cy="86" r="18" fill="#5a6aa8"/><circle cx="60" cy="86" r="13" fill="#35c7c0"/><path d="M53 80 q5 -7 12 -3" stroke="#bff3ee" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="42" y="178" width="36" height="14" rx="3" fill="#5a6aa8"/></svg></g>`;
+// floating shapes
+s+=`<circle cx="120" cy="1180" r="22" fill="#35c7c0"/><rect x="940" y="640" width="36" height="36" rx="6" fill="#ffd166" transform="rotate(20 958 658)"/><polygon points="300,640 330,700 270,700" fill="#ff7a59"/><circle cx="960" cy="1360" r="10" fill="#ffd166"/>`;
+$('#sc').innerHTML=s;
+finish();
+</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/aref-ruqaa/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/aref-ruqaa/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/cinzel/700.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b3a43;font-family:'Aref Ruqaa','Noto Naskh Arabic',serif;color:#f6e7bf}
+.abs{position:absolute}.row{position:absolute;left:0;width:1080px;text-align:center}
+#sc{position:absolute;left:0;top:0}
+.gold{color:#f2cf7a;text-shadow:0 3px 0 #7a5a14,0 8px 14px rgba(0,0,0,.55)}
+.lat{font-family:'Cinzel',serif;direction:ltr}
+</style></head><body>
+<svg id="sc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div class="row" style="top:150px;font-size:42px;font-weight:700;color:#f2cf7a" data-t="tag"></div>
+<div class="row gold" style="top:215px;font-size:164px;font-weight:700;line-height:1.2" data-t="h1" data-fit="840"></div>
+<div class="row" style="top:398px;font-size:164px;font-weight:700;line-height:1.2;color:#fff1c9;text-shadow:0 3px 0 #7a5a14,0 8px 14px rgba(0,0,0,.55)" data-t="h2" data-fit="840"></div>
+<div class="abs lat" style="left:70px;top:1262px;width:320px;text-align:center;font-size:76px;font-weight:700;color:#0b3a43" data-t="stat" data-fit="230"></div>
+<div class="abs" style="left:100px;top:1352px;width:260px;text-align:center;font-size:30px;font-weight:700;color:#0b3a43;line-height:1.3" data-t="statL"></div>
+<div class="abs gold" style="left:660px;top:1283px;width:340px;text-align:center;font-size:62px;font-weight:700" data-t="name" data-fit="300"></div>
+<div class="row" style="top:1500px;font-size:48px;font-weight:700;color:#fff1c9"><span data-t="cap" data-fit="880"></span></div>
+<script src="kit.js"></script>
+<script>
+const G='#e0b04c';
+const tile=(s)=>`<pattern id="star" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><polygon points="${octagram(s/2,s/2,s*.38)}" fill="none" stroke="${G}" stroke-width="2.4" opacity=".42"/><polygon points="${octagram(s/2,s/2,s*.2)}" fill="none" stroke="${G}" stroke-width="2" opacity=".35"/><path d="M0 0 L${s*.18} ${s*.18} M${s} 0 L${s*.82} ${s*.18} M0 ${s} L${s*.18} ${s*.82} M${s} ${s} L${s*.82} ${s*.82}" stroke="${G}" stroke-width="2" opacity=".35"/><circle cx="0" cy="0" r="6" fill="${G}" opacity=".35"/><circle cx="${s}" cy="0" r="6" fill="${G}" opacity=".35"/><circle cx="0" cy="${s}" r="6" fill="${G}" opacity=".35"/><circle cx="${s}" cy="${s}" r="6" fill="${G}" opacity=".35"/></pattern>`;
+const arch=(k)=>`M${150+k} 1330 V${860+k} C${150+k} ${700+k} 330 ${600+k} 540 ${470+k} C750 ${600+k} ${930-k} ${700+k} ${930-k} ${860+k} V1330 Z`;
+let s=`<defs>${tile(150)}<radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".45" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,15,20,.75)"/></radialGradient><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05202a"/><stop offset="1" stop-color="#0d5663"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="#0b3a43"/><rect width="1080" height="1920" fill="url(#star)"/><rect width="1080" height="1920" fill="url(#vg)"/>`;
+// arch window
+s+=`<path d="${arch(0)}" fill="url(#night)" stroke="${G}" stroke-width="10"/><path d="${arch(26)}" fill="none" stroke="${G}" stroke-width="3" opacity=".8"/>`;
+const r=mul(9);for(let i=0;i<40;i++){const x=200+r()*680,y=760+r()*520;s+=`<circle cx="${x}" cy="${y}" r="${1+r()*2.2}" fill="#fff4d6" opacity="${.4+r()*.6}"/>`}
+// dark plate behind headline
+s+=`<g><rect x="70" y="130" width="940" height="520" rx="30" fill="rgba(4,24,30,.82)" stroke="${G}" stroke-width="5"/><rect x="86" y="146" width="908" height="488" rx="22" fill="none" stroke="${G}" stroke-width="2" opacity=".7"/>${[[70,130],[1010,130],[70,650],[1010,650]].map(([x,y])=>`<polygon points="${octagram(x,y,34)}" fill="${G}" stroke="#7a5a14" stroke-width="2"/>`).join('')}</g>`;
+// crescent
+s+=`<g transform="translate(800 880)"><circle r="60" fill="#f2cf7a"/><circle cx="24" cy="-8" r="52" fill="#0a3340"/></g>`;
+// rocket (gold + cream)
+s+=`<g transform="translate(410 800)">${rocket({body:'#f6e7bf',fin:'#e0b04c',win:'#0b3a43',stripe:'#e0b04c',noz:'#b98a2e',fl1:'#ffd978',fl2:'#e0792e',stroke:'#7a5a14',sw:4.5,w:260,h:563,hl:false})}</g>`;
+// stat medallion
+s+=`<polygon points="${octagram(230,1330,170)}" fill="${G}" stroke="#7a5a14" stroke-width="5" stroke-linejoin="round"/><circle cx="230" cy="1330" r="112" fill="#f6e7bf" stroke="#7a5a14" stroke-width="4"/><circle cx="230" cy="1330" r="100" fill="none" stroke="${G}" stroke-width="2"/>`;
+// name cartouche
+s+=`<path d="M640 1300 Q640 1262 680 1262 L980 1262 Q1020 1262 1020 1300 L1020 1360 Q1020 1398 980 1398 L680 1398 Q640 1398 640 1360 Z" fill="rgba(4,24,30,.88)" stroke="${G}" stroke-width="5"/><path d="M656 1306 Q656 1278 684 1278 L976 1278 Q1004 1278 1004 1306 L1004 1356 Q1004 1382 976 1382 L684 1382 Q656 1382 656 1356 Z" fill="none" stroke="${G}" stroke-width="2"/>`;
+// bottom band
+s+=`<path d="M70 1470 H1010 M70 1566 H1010" stroke="${G}" stroke-width="4"/><path d="M70 1478 H1010 M70 1558 H1010" stroke="${G}" stroke-width="1.5" opacity=".7"/>${[70,540,1010].map(x=>`<polygon points="${octagram(x,1518,26)}" fill="${G}" stroke="#7a5a14" stroke-width="2"/>`).join('')}`;
+$('#sc').innerHTML=s;
+finish();
+</script></body></html>
