@@ -10,4 +10,4 @@ export const SAFE_CX = SAFE.left + SAFE.width / 2; // 510
 export const SAFE_CY = SAFE.top + SAFE.height / 2; // 860
 
 export const POPPINS = "'Poppins', 'Cairo', sans-serif";
-export const SCRIPT = "'Great Vibes', 'Cairo', cursive";
+export const SCRIPT = "'Great Vibes', 'Aref Ruqaa', 'Cairo', cursive";

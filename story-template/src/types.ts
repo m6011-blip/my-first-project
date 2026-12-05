@@ -14,6 +14,12 @@ export interface Scene {
   bigText?: string;
   /** stat: the number that counts up, e.g. "$1B", "10M", "98.6%" */
   stat?: string;
+  /** pinned: text written on the paper note (narration then shows under it) */
+  note?: string;
+  /** stat without a number / bigLetter: several cutouts shown together */
+  images?: string[];
+  /** bigLetter: animated extras. "emails" = rejection emails flying out */
+  decor?: 'emails';
   /** Force hook styling (bigger text + quick zoom). The first scene is a hook by default. */
   hook?: boolean;
 }

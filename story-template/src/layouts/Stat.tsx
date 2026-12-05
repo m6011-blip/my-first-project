@@ -3,7 +3,9 @@ import {useCurrentFrame} from 'remotion';
 import {Words} from '../components/Words';
 import {INK, POPPINS, SAFE, SAFE_CX} from '../constants';
 import {easeOut, fitFont, ramp} from '../util';
-import {LayoutProps, SafeBox} from './common';
+import {spring, useVideoConfig} from 'remotion';
+import {Layer} from '../ctx';
+import {LayoutProps, Pic, SafeBox} from './common';
 
 export function parseStat(s: string) {
   const m = s.match(/^(\D*?)([\d.,]*\d)(.*)$/);
@@ -15,6 +17,7 @@ export function parseStat(s: string) {
 
 export const Stat: React.FC<LayoutProps> = ({scene, tokens, hook}) => {
   const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
   const st = parseStat(scene.stat ?? '0');
   const cur = st.value * easeOut(ramp(f, 6, 52));
   const num = st.comma || st.value >= 10000 ? cur.toLocaleString('en-US', {minimumFractionDigits: st.decimals, maximumFractionDigits: st.decimals}) : cur.toFixed(st.decimals);
@@ -23,6 +26,28 @@ export const Stat: React.FC<LayoutProps> = ({scene, tokens, hook}) => {
   const size = Math.min(330, SAFE.width / (finalLen * 0.66));
   const fs = fitFont(tokens, SAFE.width, 470, hook ? 92 : 74);
   const pop = 1 + 0.06 * Math.sin(Math.PI * ramp(f, 48, 62));
+  const imgs = scene.images ?? [];
+  const POS = [[-170, 40, -13], [150, 20, 9], [-10, 300, -3], [60, 520, 14]];
+  if (!scene.stat) {
+    return (
+      <>
+        <Layer depth={1.5}>
+          {imgs.map((name, i) => {
+            const p = spring({frame: f - 4 - i * 7, fps, config: {damping: 12, stiffness: 100}});
+            const [dx, dy, rot] = POS[i % POS.length];
+            return (
+              <div key={i} style={{position: 'absolute', left: SAFE_CX - 270 + dx, top: 220 + dy, width: 540, height: 340, transform: `translateY(${-700 * (1 - p)}px) rotate(${rot + 25 * (1 - p)}deg)`, opacity: Math.min(1, p * 3)}}>
+                <Pic name={name} style={{width: 540, height: 340, objectFit: 'contain', filter: 'drop-shadow(0 22px 20px rgba(0,0,0,.30)) drop-shadow(0 3px 4px rgba(0,0,0,.2))'}} />
+              </div>
+            );
+          })}
+        </Layer>
+        <SafeBox top={1010} height={520}>
+          <Words tokens={tokens} fontSize={fs} underlineKey />
+        </SafeBox>
+      </>
+    );
+  }
   return (
     <>
       <div style={{position: 'absolute', left: SAFE.left, top: 330, width: SAFE.width, textAlign: 'center', fontFamily: POPPINS, fontWeight: 800, color: INK, fontSize: size, lineHeight: 1,

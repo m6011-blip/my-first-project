@@ -15,6 +15,11 @@ const jobs = [
   ['AssetPhoto', {variant: 2}, 'stories/example/images/photo3.png'],
   ['AssetCutout', {variant: 0}, 'stories/example/images/cutout-phone.png'],
   ['AssetCutout', {variant: 1}, 'stories/example/images/cutout-rocket.png'],
+  ['AssetPhoto', {variant: 3}, 'stories/airbnb/images/mattress.png'],
+  ['AssetPhoto', {variant: 4}, 'stories/airbnb/images/cereal.png'],
+  ['AssetCard', {variant: 0}, 'stories/airbnb/images/card-blue.png'],
+  ['AssetCard', {variant: 1}, 'stories/airbnb/images/card-gold.png'],
+  ['AssetBill', {}, 'stories/airbnb/images/bill.png'],
 ].filter(([, , out]) => force || !fs.existsSync(path.join(ROOT, out)));
 
 if (jobs.length) {

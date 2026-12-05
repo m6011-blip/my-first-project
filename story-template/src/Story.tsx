@@ -5,6 +5,7 @@ import {Grain, ShadowOverlay, Vignette} from './components/Overlays';
 import {CameraCtx, Layer, StoryCtx} from './ctx';
 import {BG} from './constants';
 import {loadAllFonts} from './fonts';
+import {setRtl} from './util';
 import {SceneShell} from './SceneShell';
 import type {StoryProps} from './types';
 import {BigLetter} from './layouts/BigLetter';
@@ -23,6 +24,7 @@ export const Story: React.FC<StoryProps> = ({slug, story, timings, hasVoice}) =>
   useEffect(() => { loadAllFonts().then(() => continueRender(handle)).catch(() => continueRender(handle)); }, [handle]);
   if (!story || !timings) return <AbsoluteFill style={{background: BG}} />;
 
+  setRtl(story.direction === 'rtl');
   const t = frame / fps;
   // slow 3D camera drift
   const cam = {x: Math.sin(t * 0.5) * 16, y: Math.cos(t * 0.4) * 12};

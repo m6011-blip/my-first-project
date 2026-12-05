@@ -1,0 +1,15 @@
+{
+  "title": "Airbnb — corn flakes that saved a company",
+  "direction": "rtl",
+  "scenes": [
+    { "layout": "stat", "hook": true, "stat": "100B", "text": "شركة قيمتها أكتر من 100 مليار دولار… كانت رح تسكّر، ونجت بسبب علب كورن فليكس.", "keyWord": "تسكّر" },
+    { "layout": "pinned", "note": "Rent due", "text": "سنة 2007، شابين بسان فرانسيسكو ما كان معهم حق الإيجار.", "keyWord": "الإيجار" },
+    { "layout": "polaroid", "image": "mattress.png", "caption": "2007", "text": "فحطّوا تلات فرشات هوا بالصالون، وأجّروهن لناس جايين على مؤتمر.", "keyWord": "فرشات هوا" },
+    { "layout": "bigLetter", "bigText": "A", "decor": "emails", "text": "ومن هون انولدت Airbnb… بس المستثمرين رفضوهم، واحد ورا التاني.", "keyWord": "رفضوهم" },
+    { "layout": "stat", "images": ["card-blue.png", "bill.png", "card-gold.png"], "text": "والديون صارت آلاف الدولارات على بطاقات الائتمان.", "keyWord": "الديون" },
+    { "layout": "polaroid", "image": "cereal.png", "caption": "$40", "text": "فعملوا شي مجنون: صمّموا علب كورن فليكس عن مرشحين الانتخابات الأمريكية، وباعوا العلبة بـ 40 دولار.", "keyWord": "مجنون" },
+    { "layout": "stat", "stat": "$30,000", "text": "وجمعوا حوالي 30 ألف دولار.", "keyWord": "جمعوا" },
+    { "layout": "quote", "text": "والأهم إنو هالقصة لفتت نظر Y Combinator، وكان كلامهم بما معناه: إذا قدرتوا تبيعوا كورن فليكس بـ 40 دولار، بتقدروا تقنعوا الناس يناموا ببيوت غرباء.", "keyWord": "Y Combinator" },
+    { "layout": "pageCurl", "text": "أحياناً الفكرة المجنونة… هي اللي بتنقذك. تابعني لقصص متل هيك.", "keyWord": "بتنقذك" }
+  ]
+}

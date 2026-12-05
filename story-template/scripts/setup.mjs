@@ -8,6 +8,7 @@ const fonts = [
   ['poppins', 'poppins-latin-600-normal.woff2'],
   ['great-vibes', 'great-vibes-latin-400-normal.woff2'],
   ['cairo', 'cairo-arabic-800-normal.woff2'],
+  ['aref-ruqaa', 'aref-ruqaa-arabic-700-normal.woff2'],
 ];
 fs.mkdirSync(path.join(ROOT, 'public', 'fonts'), {recursive: true});
 for (const [pkg, file] of fonts) {

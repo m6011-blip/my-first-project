@@ -1,5 +1,11 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender} from 'remotion';
+import {loadAllFonts} from '../fonts';
+
+const useFonts = () => {
+  const [h] = React.useState(() => delayRender('fonts'));
+  React.useEffect(() => { loadAllFonts().then(() => continueRender(h)).catch(() => continueRender(h)); }, [h]);
+};
 
 // Placeholder art generated procedurally (replace with your own: assets/shadow.png, stories/<slug>/images/*).
 const rnd = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -58,7 +64,62 @@ const PALETTES = [
   ['#f1d9a7', '#e5a15c', '#b4573f', '#4a2a2a'], // warm interior
 ];
 
+const Mattress: React.FC = () => (
+  <AbsoluteFill>
+    <svg width={800} height={800} viewBox="0 0 800 800">
+      <rect width="800" height="800" fill="#ecdcc0" />
+      <rect x="520" y="90" width="190" height="260" fill="#bfe0ee" stroke="#8a6a46" strokeWidth="12" />
+      <path d="M615 90V350M520 220H710" stroke="#8a6a46" strokeWidth="8" />
+      <rect y="470" width="800" height="330" fill="#b58a5c" />
+      {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M0 ${500 + i * 55} H800`} stroke="#9c7249" strokeWidth="3" />)}
+      {[[60, 560, '#3d8fd1'], [250, 520, '#e0603c'], [440, 560, '#3fae7a']].map(([x, y, c], i) => (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${i === 1 ? -2 : 2})`}>
+          <rect x="6" y="30" width="300" height="130" rx="46" fill="rgba(0,0,0,.25)" />
+          <rect width="300" height="130" rx="46" fill={c as string} stroke="#1a1a1a" strokeWidth="6" />
+          {[1, 2, 3].map((k) => <path key={k} d={`M${k * 75} 10V120`} stroke="rgba(255,255,255,.45)" strokeWidth="9" strokeLinecap="round" />)}
+          <ellipse cx="80" cy="30" rx="60" ry="9" fill="rgba(255,255,255,.35)" />
+        </g>
+      ))}
+      <circle cx="120" cy="150" r="46" fill="#f3b25f" opacity="0.8" />
+    </svg>
+  </AbsoluteFill>
+);
+
+const Cereal: React.FC = () => {
+  useFonts();
+  const box = (x: number, c1: string, c2: string, l1: string, l2: string, rot: number) => (
+    <g transform={`translate(${x} 130) rotate(${rot} 150 300)`}>
+      <rect x="14" y="14" width="300" height="440" fill="rgba(0,0,0,.22)" />
+      <rect width="300" height="440" fill={c1} stroke="#1a1a1a" strokeWidth="8" />
+      <path d="M300 0 L350 -24 V416 L300 440Z" fill={c2} stroke="#1a1a1a" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M0 0 L50 -24 H350 L300 0Z" fill={c2} stroke="#1a1a1a" strokeWidth="8" strokeLinejoin="round" opacity=".9" />
+      <rect x="20" y="22" width="260" height="120" rx="14" fill="#fbfaf7" stroke="#1a1a1a" strokeWidth="6" />
+      <text x="150" y="82" textAnchor="middle" fontFamily="Poppins" fontWeight="800" fontSize="46" fill="#1a1a1a">{l1}</text>
+      <text x="150" y="124" textAnchor="middle" fontFamily="Poppins" fontWeight="800" fontSize="38" fill="#c8262b">{l2}</text>
+      <circle cx="150" cy="270" r="84" fill="#fbfaf7" stroke="#1a1a1a" strokeWidth="6" />
+      <circle cx="150" cy="270" r="58" fill="#e8b25a" />
+      {[[120, 250], [165, 235], [150, 290], [190, 280], [112, 296]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r="13" fill="#c9852f" stroke="#1a1a1a" strokeWidth="3" />)}
+      <rect x="20" y="380" width="260" height="38" rx="8" fill="#1a1a1a" />
+      <text x="150" y="408" textAnchor="middle" fontFamily="Poppins" fontWeight="800" fontSize="24" fill="#fbfaf7">LIMITED EDITION</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill>
+      <svg width={800} height={800} viewBox="0 0 800 800">
+        <rect width="800" height="800" fill="#f4e3a1" />
+        <rect y="610" width="800" height="190" fill="#d9a85b" />
+        <path d="M0 610H800" stroke="#8a6a3a" strokeWidth="8" />
+        {box(60, '#2f6fd0', '#1f4a95', "OBAMA", "O's", -4)}
+        {box(430, '#d9453d', '#9c2c27', "CAP'N", 'McCAIN’S', 4)}
+        <text x="400" y="770" textAnchor="middle" fontFamily="Poppins" fontWeight="800" fontSize="44" fill="#3a2a14">$40</text>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const AssetPhoto: React.FC<{variant: number}> = ({variant}) => {
+  if (variant === 3) return <Mattress />;
+  if (variant === 4) return <Cereal />;
   const [a, b, c, d] = PALETTES[variant % PALETTES.length];
   return (
     <AbsoluteFill>
@@ -114,3 +175,41 @@ export const AssetCutout: React.FC<{variant: number}> = ({variant}) => (
     </svg>
   </AbsoluteFill>
 );
+
+/** Credit card cutout (variant 0 blue, 1 gold). */
+export const AssetCard: React.FC<{variant: number}> = ({variant}) => {
+  const [a, b] = variant ? ['#e8b84a', '#b9852a'] : ['#2f5fb0', '#1c3a73'];
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={680} viewBox="0 0 1080 680">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+        <g transform="translate(90 60) rotate(-4 450 280)">
+          <rect width="900" height="560" rx="46" fill="url(#cg)" stroke="#1a1a1a" strokeWidth="9" />
+          <rect x="60" y="130" width="130" height="100" rx="18" fill="#f3d98a" stroke="#1a1a1a" strokeWidth="6" />
+          <path d="M60 180H190M125 130V230" stroke="#1a1a1a" strokeWidth="5" />
+          {[0, 1, 2, 3].map((i) => <g key={i}>{[0, 1, 2, 3].map((k) => <circle key={k} cx={70 + i * 200 + k * 36} cy={340} r="10" fill="#fff" opacity=".9" />)}</g>)}
+          <rect x="60" y="440" width="300" height="26" rx="13" fill="#fff" opacity=".7" />
+          <circle cx="760" cy="460" r="52" fill="#e0603c" opacity=".9" /><circle cx="820" cy="460" r="52" fill="#f3b25f" opacity=".9" />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Overdue-bill cutout. */
+export const AssetBill: React.FC = () => {
+  useFonts();
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={680} viewBox="0 0 1080 680">
+        <g transform="translate(240 20) rotate(5 300 320)">
+          <path d="M0 0H600V610 l-30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 -30 -22 -30 22 V0Z" fill="#fbfaf7" stroke="#1a1a1a" strokeWidth="8" strokeLinejoin="round" />
+          <rect x="50" y="50" width="200" height="34" rx="6" fill="#1a1a1a" />
+          <text x="550" y="140" textAnchor="end" fontFamily="Poppins" fontWeight="800" fontSize="64" fill="#c8262b">$ 2,450</text>
+          {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x="50" y={190 + i * 52} width={i % 2 ? 360 : 480} height="14" rx="7" fill="#1a1a1a" opacity=".28" />)}
+          <g transform="rotate(-14 300 520)"><rect x="150" y="470" width="300" height="86" rx="10" fill="none" stroke="#c8262b" strokeWidth="8" /><text x="300" y="535" textAnchor="middle" fontFamily="Poppins" fontWeight="800" fontSize="54" fill="#c8262b">OVERDUE</text></g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
