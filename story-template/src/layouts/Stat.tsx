@@ -36,7 +36,7 @@ export const Stat: React.FC<LayoutProps> = ({scene, tokens, hook}) => {
             const p = spring({frame: f - 4 - i * 7, fps, config: {damping: 12, stiffness: 100}});
             const [dx, dy, rot] = POS[i % POS.length];
             return (
-              <div key={i} style={{position: 'absolute', left: SAFE_CX - 270 + dx, top: 220 + dy, width: 540, height: 340, transform: `translateY(${-700 * (1 - p)}px) rotate(${rot + 25 * (1 - p)}deg)`, opacity: Math.min(1, p * 3)}}>
+              <div key={i} style={{position: 'absolute', left: SAFE_CX - 270 + dx, top: 220 + dy, width: 540, height: 340, transform: `translateY(${-520 * (1 - p)}px) rotate(${rot + 25 * (1 - p)}deg)`, opacity: Math.min(1, p * 3)}}>
                 <Pic name={name} style={{width: 540, height: 340, objectFit: 'contain', filter: 'drop-shadow(0 22px 20px rgba(0,0,0,.30)) drop-shadow(0 3px 4px rgba(0,0,0,.2))'}} />
               </div>
             );

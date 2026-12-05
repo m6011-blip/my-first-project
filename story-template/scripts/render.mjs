@@ -23,8 +23,11 @@ fs.mkdirSync(path.join(ROOT, 'out'), {recursive: true});
 const outputLocation = path.join(ROOT, 'out', `${slug}.mp4`);
 let last = -1;
 await renderMedia({
-  serveUrl, composition, inputProps, outputLocation, codec: 'h264', crf: 18, pixelFormat: 'yuv420p',
+  serveUrl, composition, inputProps, outputLocation, codec: 'h264', crf: 20, pixelFormat: 'yuv420p',
   browserExecutable: browserExecutable(),
+  // software GL: GPU tiling glitches (garbled single frames) showed up with 3D transforms + blur filters
+  chromiumOptions: {gl: 'swangle'},
+  concurrency: Number(process.env.CONCURRENCY) || 1, // too many parallel tabs caused garbled single frames
   onProgress: ({progress}) => { const p = Math.floor(progress * 20); if (p !== last) { last = p; process.stdout.write(`\r${p * 5}%`); } },
 });
 console.log(`\nwrote ${path.relative(ROOT, outputLocation)}`);
