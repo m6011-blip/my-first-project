@@ -1,0 +1,16 @@
+{
+  "title": "Lina and the napkin plan (fictional example)",
+  "direction": "ltr",
+  "scenes": [
+    { "layout": "quote", "hook": true, "text": "Nobody believed in her idea.", "keyWord": "believed" },
+    { "layout": "polaroid", "text": "In 2019, Lina was sleeping on a friend's couch.", "keyWord": "couch", "image": "photo1.png", "caption": "2019" },
+    { "layout": "pinned", "text": "She wrote one plan on a napkin and pinned it above her desk.", "keyWord": "plan", "image": "photo2.png" },
+    { "layout": "bigLetter", "text": "Then 2021 changed everything.", "keyWord": "everything", "bigText": "2021", "image": "cutout-phone.png" },
+    { "layout": "pageCurl", "text": "Her app went viral overnight.", "keyWord": "viral", "image": "cutout-rocket.png" },
+    { "layout": "stat", "text": "In one week, people downloaded it.", "keyWord": "downloaded", "stat": "1,000,000" },
+    { "layout": "polaroid", "text": "Investors called. Banks hesitated. Doubt crept in.", "keyWord": "Doubt", "image": "photo3.png", "caption": "the hard part" },
+    { "layout": "stat", "text": "raised, with only three people on the team.", "keyWord": "three", "stat": "$10M" },
+    { "layout": "pinned", "text": "Her only rule: ship something small every single day.", "keyWord": "small" },
+    { "layout": "quote", "text": "Start small. Start today.", "keyWord": "today" }
+  ]
+}

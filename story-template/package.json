@@ -1,0 +1,29 @@
+{
+  "name": "story-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "transcribe": "node scripts/transcribe.mjs",
+    "render": "node scripts/render.mjs",
+    "still": "node scripts/still.mjs",
+    "assets": "node scripts/make-assets.mjs",
+    "postinstall": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/great-vibes": "^5.0.0",
+    "@fontsource/poppins": "^5.0.0",
+    "@remotion/bundler": "4.0.250",
+    "@remotion/cli": "4.0.250",
+    "@remotion/fonts": "4.0.250",
+    "@remotion/renderer": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "5.5.4"
+  }
+}
